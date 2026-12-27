@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cosyn Santé | Administration</title>
+<style>
+:root{--green:#17C964;--green-dark:#0B8F45;--green-soft:#E6F9EE;--black:#0E0E10;--ink:#111114;--white:#FFF;--soft:#F4F6F7;--line:#E6E9EB;--muted:#5B6068;--error:#C62828;--r:14px;
+  --f:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--ft:Poppins,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--f);color:var(--ink);background:var(--soft);line-height:1.55;overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--ft);line-height:1.25}
+h1{font-size:1.5rem}h2{font-size:1.25rem}h3{font-size:1.02rem}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+.top{background:var(--black);color:var(--white)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:64px;gap:12px}
+.top svg{width:104px;height:41px;overflow:visible}
+@media (max-width:380px){.top svg{width:88px;height:34px}.top .btn{padding:8px 10px;font-size:.82rem}}
+.tabs{position:sticky;top:0;z-index:5;background:var(--white);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+.tabs button{border:0;background:none;border-radius:10px;padding:10px 12px;font-weight:600;font-size:.9rem;white-space:nowrap;cursor:pointer}
+.tabs button[aria-current="page"]{background:var(--green-soft)}
+main{padding:20px 0 60px}
+.stack{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--white);font-weight:600;font-size:.92rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.primary{background:var(--green);border-color:var(--green)}
+.btn.dark{background:var(--black);border-color:var(--black);color:var(--white)}
+.btn.danger{color:var(--error)}
+.btn:disabled{opacity:.6}
+label{display:grid;gap:5px;font-weight:600;font-size:.9rem}
+label small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=email],input[type=password],input[type=url],input[type=date],select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid #CBD1D5;border-radius:10px;background:var(--white);font-size:1rem;font-weight:400}
+textarea{min-height:84px;resize:vertical}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.check input{width:22px;height:22px;accent-color:var(--green-dark);flex:none}
+.muted{color:var(--muted);font-size:.9rem}
+.tag{display:inline-block;background:var(--green-soft);border-radius:999px;padding:3px 10px;font-size:.8rem;font-weight:600}
+.tag.off{background:var(--soft)}
+.body{white-space:pre-wrap}
+details summary{cursor:pointer;font-weight:600;min-height:40px}
+details .stack{margin-top:10px}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;max-width:480px;margin:0 auto;background:var(--black);color:var(--white);border:1px solid var(--green);border-radius:12px;padding:14px 16px;z-index:10}
+#toast.bad{border-color:#FF6B6B}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="cosynGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3BE383"/><stop offset="55%" stop-color="#17C964"/><stop offset="100%" stop-color="#0B8F45"/></linearGradient>
+    <clipPath id="cosynClip"><circle cx="74" cy="70" r="52"/></clipPath>
+    <symbol id="cosyn-logo" viewBox="0 0 360 140">
+      <g clip-path="url(#cosynClip)"><circle cx="74" cy="70" r="52" fill="url(#cosynGreen)"/><ellipse cx="60" cy="46" rx="34" ry="22" fill="#ffffff" opacity="0.18" transform="rotate(-28 60 46)"/></g>
+      <path d="M95.5 45 A33 33 0 1 0 95.5 95" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round"/>
+      <circle cx="107" cy="70" r="8" fill="#ffffff"/>
+      <text x="156" y="92.5" font-family="Poppins, 'Segoe UI', system-ui, sans-serif" font-size="64" font-weight="600" letter-spacing="-1.5" fill="currentColor">Cosyn</text>
+    </symbol>
+  </defs>
+</svg>
+<header class="top"><div class="wrap">
+  <div style="display:flex;align-items:center;gap:6px"><svg viewBox="0 0 360 140" role="img" aria-label="Cosyn"><use href="#cosyn-logo"/></svg><span style="font-family:var(--ft);font-weight:700;background:var(--green-soft);color:var(--ink);border-radius:999px;padding:3px 11px">Santé</span></div>
+  <button type="button" class="btn dark" id="logout" hidden>Se déconnecter</button>
+</div></header>
+<nav class="tabs" id="tabs" aria-label="Sections" hidden><div class="wrap"></div></nav>
+<main><div class="wrap stack" id="app"></div></main>
+<div id="toast" role="status" hidden></div>
+<script>
+'use strict';
+
+/* =====================================================================
+   ADMINISTRATION COSYN SANTÉ
+   Aucun mot de passe ni clé secrète dans ce fichier : la connexion passe
+   par Supabase Auth et la base n'accepte les écritures que d'un compte
+   inscrit dans la table site_admins.
+   ===================================================================== */
+const BASE = 'https://cuszjnoyrcxmlxyirrvy.supabase.co';
+const KEY = 'sb_publishable_atPNJDHDFN56kEeLzqhJYA_D-hGKD6X';
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let session = null, tab = 'start', dirty = false;
+const db = {places:[], numbers:[], guides:[], proposals:[], texts:[], settings:{}};
+const saveSession = () => { try { session ? sessionStorage.setItem('cosyn-sante-admin', JSON.stringify(session)) : sessionStorage.removeItem('cosyn-sante-admin'); } catch(e){} };
+try { session = JSON.parse(sessionStorage.getItem('cosyn-sante-admin')); } catch(e){}
+
+function toast(message, bad){
+  const el = $('#toast');
+  el.textContent = message; el.className = bad ? 'bad' : ''; el.hidden = false;
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => el.hidden = true, 4500);
+}
+
+async function request(path, options={}, token){
+  const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 20000);
+  try {
+    const headers = Object.assign({apikey:KEY, 'Content-Type':'application/json'}, options.headers);
+    if(token) headers.Authorization = 'Bearer ' + token;
+    const res = await fetch(BASE + path, Object.assign({}, options, {headers, signal:ctrl.signal}));
+    const text = await res.text();
+    const data = text ? JSON.parse(text) : null;
+    if(!res.ok){ const err = new Error((data && (data.msg || data.message || data.error_description)) || ('Erreur ' + res.status)); err.status = res.status; throw err; }
+    return data;
+  } finally { clearTimeout(timer); }
+}
+const tokens = d => ({access:d.access_token, refresh:d.refresh_token, id:d.user.id, email:d.user.email});
+
+/* Appel à la base, avec renouvellement automatique de la session expirée */
+async function rest(path, options={}){
+  try { return await request('/rest/v1/' + path, options, session.access); }
+  catch(e){
+    if(e.status !== 401) throw e;
+    try { session = tokens(await request('/auth/v1/token?grant_type=refresh_token', {method:'POST', body:JSON.stringify({refresh_token:session.refresh})})); saveSession(); }
+    catch(x){ signOut(); throw new Error('Session expirée, reconnectez-vous.'); }
+    return request('/rest/v1/' + path, options, session.access);
+  }
+}
+/* Écriture vérifiée : la base doit renvoyer au moins une ligne */
+async function write(path, method, body, prefer=''){
+  const rows = await rest(path, {method, headers:{Prefer:'return=representation' + prefer}, body:body ? JSON.stringify(body) : undefined});
+  if(!rows || !rows.length) throw new Error('Rien n’a été modifié.');
+  return rows;
+}
+/* Exécute une action en bloquant le bouton et en affichant le résultat */
+async function run(button, action, done){
+  if(button) button.disabled = true;
+  try { await action(); if(done) toast(done); }
+  catch(e){ toast(e.name === 'AbortError' || e instanceof TypeError ? 'Pas de connexion. Réessayez.' : e.message, true); }
+  if(button && button.isConnected) button.disabled = false;
+}
+
+/* ============================== CONNEXION ============================== */
+function showLogin(){
+  $('#tabs').hidden = true; $('#logout').hidden = true;
+  $('#app').innerHTML = `<form class="card" id="login">
+    <h1>Administration</h1>
+    <label>Adresse e-mail<input type="email" name="email" autocomplete="username" required></label>
+    <label>Mot de passe<input type="password" name="password" autocomplete="current-password" required></label>
+    <button class="btn primary">Se connecter</button>
+  </form>`;
+  $('#login').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target;
+    run($('button', f), async () => {
+      session = tokens(await request('/auth/v1/token?grant_type=password', {method:'POST', body:JSON.stringify({email:f.email.value.trim(), password:f.password.value})}));
+      saveSession(); await enter();
+    });
+  });
+}
+function signOut(){ session = null; dirty = false; saveSession(); showLogin(); }
+
+async function enter(){
+  const me = await rest('site_admins?select=user_id');
+  $('#logout').hidden = false;
+  if(!me.length){
+    $('#tabs').hidden = true;
+    $('#app').innerHTML = `<div class="card"><h1>Accès pas encore accordé</h1>
+      <p>Vous êtes connecté avec ${esc(session.email)}, mais ce compte n’est pas administrateur.</p>
+      <label>Identifiant du compte<input type="text" readonly value="${esc(session.id)}"></label></div>`;
+    return;
+  }
+  await loadAll(); render();
+}
+
+const DRAFTS = [{"slug": "arret-cardiaque", "sort": 1, "source_name": "NHS ; Resuscitation Council UK", "source_url": "https://www.nhs.uk/tests-and-treatments/first-aid/cpr/", "content": {"fr": {"title": "Personne qui ne respire pas (adulte)", "summary": "Massage cardiaque : commencez tout de suite.", "steps": ["Vérifiez que vous pouvez approcher sans danger.", "Secouez doucement les épaules et parlez fort. Regardez si la poitrine se soulève. Un râle ou de rares hoquets ne sont pas une respiration normale.", "Demandez à quelqu’un d’appeler les secours, de chercher un véhicule et un défibrillateur.", "Allongez la personne sur le dos, sur une surface dure.", "Placez le talon d’une main au milieu de la poitrine, l’autre main par-dessus, bras tendus.", "Appuyez fort, de 5 à 6 cm, entre 100 et 120 fois par minute. Laissez la poitrine remonter à chaque fois.", "Si vous êtes formé : 30 compressions puis 2 insufflations. Sinon, continuez les compressions sans vous arrêter.", "Continuez jusqu’à l’arrivée des secours ou jusqu’à ce que la personne respire normalement."], "warn": ["Ce guide concerne l’adulte. Les gestes sont différents pour un enfant ou un bébé.", "Si un défibrillateur arrive, allumez-le et suivez ses instructions."]}, "ht": {"title": "Moun ki pa respire (granmoun)", "summary": "Masaj kè : kòmanse touswit.", "steps": ["Asire ou ka pwoche san danje.", "Souke zepòl li dousman epi pale fò. Gade si pwatrin li ap monte. Si l ap wonfle oswa l ap fè ti soukous tanzantan, se pa yon respirasyon nòmal.", "Mande yon moun rele sekou, chèche yon machin ak yon defibrilatè.", "Kouche moun nan sou do, sou yon sifas ki di.", "Mete pla yon men nan mitan pwatrin li, lòt men an sou li, bra ou dwat.", "Peze fò, 5 a 6 cm, 100 a 120 fwa pa minit. Kite pwatrin nan remonte chak fwa.", "Si ou gen fòmasyon : 30 peze epi 2 souf nan bouch. Si non, kontinye peze san rete.", "Kontinye jiskaske sekou rive oswa jiskaske moun nan respire nòmalman."], "warn": ["Gid sa a se pou granmoun. Jès yo diferan pou timoun ak tibebe.", "Si gen yon defibrilatè, limen li epi swiv sa li di."]}, "en": {"title": "Someone who is not breathing (adult)", "summary": "Chest compressions: start straight away.", "steps": ["Check that it is safe to approach.", "Gently shake their shoulders and speak loudly. Watch for the chest rising. Gasping or occasional snorts are not normal breathing.", "Ask someone to call for help, find a vehicle and find a defibrillator.", "Lay the person on their back on a firm surface.", "Put the heel of one hand in the middle of the chest, the other hand on top, arms straight.", "Push hard, 5 to 6 cm deep, 100 to 120 times a minute. Let the chest come back up each time.", "If you are trained: 30 compressions then 2 rescue breaths. If not, keep doing compressions without stopping.", "Carry on until help arrives or the person breathes normally."], "warn": ["This guide is for adults. The technique is different for a child or a baby.", "If a defibrillator arrives, switch it on and follow its instructions."]}}, "reviewed_by": ""}, {"slug": "inconscient-respire", "sort": 2, "source_name": "British Red Cross", "source_url": "https://www.redcross.org.uk/first-aid/learn-first-aid/unresponsive-and-breathing", "content": {"fr": {"title": "Personne inconsciente qui respire", "summary": "Mettez-la sur le côté et surveillez sa respiration.", "steps": ["Vérifiez que vous pouvez approcher sans danger.", "Parlez fort et secouez doucement les épaules.", "Penchez sa tête en arrière, levez le menton et vérifiez qu’elle respire normalement.", "Tournez-la sur le côté : genou du dessus plié, tête légèrement en arrière, bouche vers le sol.", "Demandez de l’aide et appelez les secours.", "Vérifiez sa respiration sans arrêt jusqu’à leur arrivée."], "warn": ["Si vous pensez que le dos ou le cou est blessé (chute, accident), ne la déplacez pas, sauf pour garder sa respiration libre.", "Ne lui donnez rien à boire ni à manger.", "Si elle arrête de respirer normalement, commencez le massage cardiaque."]}, "ht": {"title": "Moun ki pèdi konesans men k ap respire", "summary": "Mete l sou kote epi siveye respirasyon li.", "steps": ["Asire ou ka pwoche san danje.", "Pale fò epi souke zepòl li dousman.", "Panche tèt li dèyè, leve manton li, epi verifye l ap respire nòmalman.", "Vire l sou kote : jenou anwo a pliye, tèt li yon ti jan dèyè, bouch li anba.", "Mande èd epi rele sekou.", "Kontinye verifye respirasyon li jiskaske sekou rive."], "warn": ["Si ou panse do l oswa kou l blese (li tonbe, aksidan), pa deplase l, sof si se pou l ka respire.", "Pa ba li anyen pou l bwè oswa manje.", "Si li sispann respire nòmalman, kòmanse masaj kè a."]}, "en": {"title": "Unconscious but breathing", "summary": "Turn them on their side and watch their breathing.", "steps": ["Check that it is safe to approach.", "Speak loudly and gently shake their shoulders.", "Tilt the head back, lift the chin and check they are breathing normally.", "Roll them onto their side: top knee bent, head slightly back, mouth towards the ground.", "Get help and call emergency services.", "Keep checking their breathing until help arrives."], "warn": ["If you suspect a back or neck injury (fall, road accident), do not move them unless it is needed to keep them breathing.", "Do not give anything to eat or drink.", "If they stop breathing normally, start chest compressions."]}}, "reviewed_by": ""}, {"slug": "etouffement", "sort": 3, "source_name": "NHS (Royaume-Uni) ; British Red Cross", "source_url": "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-stop-a-child-from-choking/", "content": {"fr": {"title": "Étouffement : adulte et enfant de 1 an et plus", "summary": "La personne ne peut plus parler, tousser ni respirer.", "steps": ["Si elle tousse encore, encouragez-la à tousser.", "Si elle ne peut plus tousser ni parler, faites appeler les secours.", "Penchez-la en avant et donnez jusqu’à 5 claques fermes entre les omoplates.", "Si cela ne suffit pas, placez-vous derrière elle : un poing entre le nombril et le bas du sternum, l’autre main par-dessus. Tirez d’un coup sec vers vous et vers le haut, jusqu’à 5 fois.", "Alternez 5 claques et 5 compressions jusqu’à ce que l’objet sorte.", "Si elle perd connaissance, allongez-la et commencez le massage cardiaque."], "warn": ["Femme enceinte, ou personne que vos bras ne peuvent pas entourer : appuyez au milieu de la poitrine, pas sur le ventre.", "Après des compressions sur le ventre, la personne doit voir un médecin.", "Pour un bébé de moins de 1 an, utilisez le guide « Bébé qui s’étouffe »."]}, "ht": {"title": "Moun ki trangle : granmoun ak timoun 1 an ak plis", "summary": "Moun nan pa ka pale, touse ni respire.", "steps": ["Si l ap touse toujou, ankouraje l touse.", "Si li pa ka touse ni pale, fè yon moun rele sekou.", "Panche l devan epi ba li jiska 5 tap byen fèm ant de zo zepòl li.", "Si sa pa sifi, kanpe dèyè l : yon pwen fèmen ant lonbrit li ak anba zo lestomak la, lòt men an sou li. Rale fò sou ou ak anlè, jiska 5 fwa.", "Fè 5 tap ak 5 peze youn apre lòt jiskaske bagay la soti.", "Si li pèdi konesans, kouche l epi kòmanse masaj kè a."], "warn": ["Fanm ansent, oswa moun bra ou pa ka antoure : peze nan mitan pwatrin li, pa sou vant li.", "Apre peze sou vant, moun nan dwe wè yon doktè.", "Pou tibebe ki poko gen 1 an, sèvi ak gid « Tibebe k ap trangle »."]}, "en": {"title": "Choking: adults and children aged 1 and over", "summary": "The person cannot speak, cough or breathe.", "steps": ["If they can still cough, encourage them to cough.", "If they cannot cough or speak, have someone call for help.", "Lean them forward and give up to 5 firm blows between the shoulder blades.", "If that does not work, stand behind them: a fist between the navel and the bottom of the breastbone, your other hand on top. Pull sharply in and up, up to 5 times.", "Alternate 5 back blows and 5 thrusts until the object comes out.", "If they become unconscious, lay them down and start chest compressions."], "warn": ["Pregnant woman, or someone you cannot get your arms around: push on the middle of the chest, not the belly.", "Anyone who has had abdominal thrusts must see a doctor.", "For a baby under 1, use the \"Choking baby\" guide."]}}, "reviewed_by": ""}, {"slug": "etouffement-bebe", "sort": 4, "source_name": "NHS (Royaume-Uni) ; British Red Cross", "source_url": "https://www.redcross.org.uk/first-aid/learn-first-aid-for-babies-and-children/choking-baby", "content": {"fr": {"title": "Bébé qui s’étouffe (moins de 1 an)", "summary": "Le bébé ne peut plus pleurer, tousser ni respirer.", "steps": ["Faites appeler les secours.", "Allongez le bébé à plat ventre sur votre avant-bras ou votre cuisse, tête plus basse que le corps, en soutenant sa mâchoire.", "Donnez jusqu’à 5 claques entre les omoplates.", "Si cela ne suffit pas, retournez-le sur le dos. Placez 2 doigts au milieu de la poitrine et appuyez d’un coup sec, jusqu’à 5 fois.", "Alternez claques et compressions de la poitrine jusqu’à ce que l’objet sorte.", "S’il ne réagit plus, commencez la réanimation et emmenez-le à l’hôpital le plus vite possible."], "warn": ["Ne faites jamais de compressions sur le ventre d’un bébé.", "Ne cherchez pas l’objet à l’aveugle avec vos doigts.", "Faites examiner le bébé après l’incident."]}, "ht": {"title": "Tibebe k ap trangle (poko gen 1 an)", "summary": "Tibebe a pa ka kriye, touse ni respire.", "steps": ["Fè yon moun rele sekou.", "Kouche tibebe a sou vant sou avanbra w oswa sou kwis ou, tèt li pi ba pase kò a, epi soutni machwè li.", "Ba li jiska 5 tap ant de zo zepòl li.", "Si sa pa sifi, vire l sou do. Mete 2 dwèt nan mitan pwatrin li epi peze sèk, jiska 5 fwa.", "Fè tap nan do ak peze sou pwatrin youn apre lòt jiskaske bagay la soti.", "Si li pa reyaji ankò, kòmanse reyanimasyon epi mennen l lopital pi vit posib."], "warn": ["Pa janm peze sou vant yon tibebe.", "Pa fouye bouch li ak dwèt ou san ou pa wè anyen.", "Fè yon doktè wè tibebe a apre sa."]}, "en": {"title": "Choking baby (under 1)", "summary": "The baby cannot cry, cough or breathe.", "steps": ["Have someone call for help.", "Lay the baby face down along your forearm or thigh, head lower than the body, supporting the jaw.", "Give up to 5 blows between the shoulder blades.", "If that does not work, turn the baby face up. Put 2 fingers in the middle of the chest and push sharply, up to 5 times.", "Alternate back blows and chest thrusts until the object comes out.", "If the baby stops responding, start resuscitation and get to hospital as fast as possible."], "warn": ["Never give abdominal thrusts to a baby.", "Do not sweep the mouth blindly with your fingers.", "Have the baby checked afterwards."]}}, "reviewed_by": ""}, {"slug": "saignement", "sort": 5, "source_name": "British Red Cross", "source_url": "https://www.redcross.org.uk/first-aid/learn-first-aid/bleeding-heavily", "content": {"fr": {"title": "Saignement abondant", "summary": "Appuyez fort sur la plaie et ne relâchez pas.", "steps": ["Protégez vos mains avec des gants ou un sac plastique propre.", "Appuyez fort et directement sur la plaie avec un linge propre.", "Faites appeler les secours ou préparez un transport vers l’hôpital.", "Maintenez la pression. Si le sang traverse, ajoutez un autre linge par-dessus et continuez d’appuyer.", "Allongez la personne et gardez-la au chaud."], "warn": ["Si un objet est planté dans la plaie, ne le retirez pas : appuyez de chaque côté.", "Ne lui donnez rien à boire ni à manger.", "Pâleur, sueurs froides, somnolence ou confusion : c’est une urgence vitale."]}, "ht": {"title": "Moun k ap senyen anpil", "summary": "Peze fò sou blesi a epi pa lage.", "steps": ["Pwoteje men ou ak gan oswa yon sachè plastik pwòp.", "Peze fò dirèkteman sou blesi a ak yon twal pwòp.", "Fè rele sekou oswa prepare yon transpò pou lopital.", "Kenbe presyon an. Si san an pase, mete yon lòt twal sou li epi kontinye peze.", "Kouche moun nan epi kenbe l cho."], "warn": ["Si gen yon bagay ki antre nan blesi a, pa retire l : peze sou chak bò.", "Pa ba li anyen pou l bwè oswa manje.", "Si li pal, l ap swe frèt, l anvi dòmi oswa li konfi : lavi l an danje."]}, "en": {"title": "Heavy bleeding", "summary": "Press hard on the wound and do not let go.", "steps": ["Protect your hands with gloves or a clean plastic bag.", "Press firmly and directly on the wound with a clean cloth.", "Have someone call for help or arrange transport to hospital.", "Keep up the pressure. If blood soaks through, add another cloth on top and keep pressing.", "Lay the person down and keep them warm."], "warn": ["If something is stuck in the wound, do not pull it out: press on either side.", "Do not give anything to eat or drink.", "Pale, cold and sweaty, drowsy or confused: this is life-threatening."]}}, "reviewed_by": ""}, {"slug": "brulure", "sort": 6, "source_name": "NHS (Royaume-Uni) ; British Red Cross", "source_url": "https://www.redcross.org.uk/first-aid/learn-first-aid/burns", "content": {"fr": {"title": "Brûlure", "summary": "Refroidissez à l’eau pendant 20 minutes.", "steps": ["Éloignez la personne de la source de chaleur. Pour une brûlure électrique, coupez d’abord le courant.", "Faites couler de l’eau fraîche sur la brûlure pendant au moins 20 minutes.", "Retirez les bagues, bracelets et vêtements proches, sauf ce qui colle à la peau.", "Gardez le reste du corps au chaud.", "Couvrez avec un film alimentaire ou un linge propre qui ne peluche pas."], "warn": ["Pas de glace, de beurre, d’huile, de dentifrice ni de crème.", "Ne percez pas les cloques.", "Allez à l’hôpital si la brûlure est plus grande que la main, profonde, au visage, aux mains, aux pieds, aux parties génitales ou sur une articulation, si elle est électrique ou chimique, ou s’il s’agit d’un enfant ou d’une personne âgée."]}, "ht": {"title": "Boule (brile)", "summary": "Mete dlo sou li pandan 20 minit.", "steps": ["Retire moun nan bò kote chalè a. Pou boule kouran, koupe kouran an anvan.", "Kite dlo fre koule sou kote ki boule a pandan omwen 20 minit.", "Retire bag, braslè ak rad ki toupre, sof sa ki kole sou po a.", "Kenbe rès kò a cho.", "Kouvri l ak yon plastik manje oswa yon twal pwòp ki pa lage fil."], "warn": ["Pa mete glas, bè, lwil, pat dantifris ni krèm.", "Pa pete anpoul yo.", "Ale lopital si boule a pi gwo pase pla men w, si li fon, si se nan figi, men, pye, pati jenital oswa sou yon jwenti, si se kouran oswa pwodui chimik, oswa si se yon timoun oswa yon granmoun aje."]}, "en": {"title": "Burns", "summary": "Cool with water for 20 minutes.", "steps": ["Move the person away from the heat. For an electrical burn, switch off the power first.", "Run cool water over the burn for at least 20 minutes.", "Remove rings, bracelets and nearby clothing, except anything stuck to the skin.", "Keep the rest of the body warm.", "Cover with cling film or a clean, non-fluffy cloth."], "warn": ["No ice, butter, oil, toothpaste or cream.", "Do not burst blisters.", "Go to hospital if the burn is bigger than the hand, deep, on the face, hands, feet, genitals or over a joint, if it is electrical or chemical, or if the person is a child or elderly."]}}, "reviewed_by": ""}];
+const T = {
+fr:{
+  nav:{home:'Accueil',directory:'Annuaire',emergency:'Urgences',aid:'Secours',suggest:'Proposer'},
+  groups:{pharmacies:'Pharmacies',hopitaux:'Hôpitaux et cliniques',laboratoires:'Laboratoires'},
+  groupHint:{pharmacies:'Trouver des médicaments',hopitaux:'Consulter ou se faire soigner',laboratoires:'Faire des analyses'},
+  kinds:{pharmacie:'Pharmacie',hopital:'Hôpital',clinique:'Clinique',laboratoire:'Laboratoire',urgence:'Numéro d’urgence',guide:'Guide de secours'},
+  sosTitle:'Une urgence ?', sosText:'Touchez un numéro pour appeler.',
+  noSos:'Aucun numéro vérifié pour le moment. Allez à l’hôpital le plus proche ou demandez à quelqu’un de vous y conduire.',
+  seeHospitals:'Voir les hôpitaux', allNumbers:'Tous les numéros',
+  find:'Trouver près de chez vous', zone:'Port-au-Prince et environs',
+  aidTitle:'Premiers secours', aidText:'Les gestes à faire en attendant les secours.',
+  aidEmpty:'Les guides sont en cours de relecture par un professionnel de santé. Ils apparaîtront ici après validation.',
+  aidNote:'Ces guides ne remplacent pas une formation aux premiers secours ni l’avis d’un professionnel.',
+  steps:'Ce qu’il faut faire', warn:'Attention', source:'Source', reviewed:'Relu par', otherGuides:'Tous les guides',
+  search:'Chercher un nom, un quartier, un service', allCommunes:'Toutes les communes', commune:'Commune', open24:'Ouvert 24 h/24', only24:'24 h/24 seulement',
+  call:'Appeler', report:'Signaler une erreur', verified:'Vérifié le {d}', notVerified:'Date de vérification non indiquée',
+  callFirst:'Appelez avant de vous déplacer : les horaires et les services peuvent changer.',
+  results:'{n} résultat(s)', none:'Aucune fiche ne correspond pour le moment.', addOne:'Proposer un établissement',
+  emTitle:'Numéros d’urgence', everywhere:'Tout le pays',
+  sugTitle:'Proposer ou corriger', sugText:'Vos propositions sont vérifiées avant d’apparaître sur le site.',
+  fType:'Que voulez-vous faire ?', add:'Ajouter un établissement ou un numéro', fix:'Signaler une erreur',
+  fKind:'Catégorie', fPlace:'Nom de l’établissement ou du service', fCommune:'Commune', fDetails:'Détails',
+  fDetailsHint:'Adresse, téléphone, horaires ou ce qui est faux. N’écrivez aucune information sur votre santé.',
+  fName:'Votre nom', fContact:'Téléphone ou e-mail', optional:'facultatif', choose:'Choisir', send:'Envoyer', sending:'Envoi…',
+  req:'Ce champ est obligatoire.', short:'Ajoutez un peu plus de détails.',
+  sent:'Merci. Votre proposition sera vérifiée.', failed:'L’envoi a échoué. Vérifiez votre connexion et réessayez.',
+  offline:'Pas de connexion : voici les dernières informations enregistrées sur ce téléphone.',
+  offlineNone:'Impossible de charger les informations. Vérifiez votre connexion.', retry:'Réessayer', loading:'Chargement…',
+  notFound:'Cette page n’existe pas.', backHome:'Retour à l’accueil',
+  tagline:'Trouver un soin, plus vite.', project:'Un projet de Cosyn', info:'À propos et confidentialité',
+  disclaimer:'Cosyn Santé donne des informations pratiques. Ce n’est pas un service médical ni un service de secours.',
+  infoBlocks:[
+    ['Ce qu’est Cosyn Santé','Un annuaire des pharmacies, hôpitaux, cliniques et laboratoires de Port-au-Prince et des environs, avec des numéros d’urgence et des gestes de premiers secours. C’est un projet de Cosyn, entreprise technologique haïtienne.'],
+    ['Vérification des informations','Chaque fiche peut afficher sa date de vérification. Une information peut devenir fausse : appelez avant de vous déplacer et signalez toute erreur.'],
+    ['Vos données','La consultation du site ne demande aucun compte. Le formulaire enregistre ce que vous écrivez, avec votre nom et votre contact si vous les donnez. Seul l’administrateur du site peut le lire. Demandez leur suppression à l’adresse de contact.'],
+    ['Sur votre téléphone','Le site garde la langue choisie et les dernières informations consultées, pour les réafficher si la connexion coupe. Nous n’ajoutons aucun cookie publicitaire. Les polices viennent de Google Fonts et les données sont hébergées chez Supabase.']
+  ]
+},
+ht:{
+  nav:{home:'Akèy',directory:'Anyè',emergency:'Ijans',aid:'Sekou',suggest:'Pwopoze'},
+  groups:{pharmacies:'Famasi',hopitaux:'Lopital ak klinik',laboratoires:'Laboratwa'},
+  groupHint:{pharmacies:'Jwenn medikaman',hopitaux:'Wè doktè oswa pran swen',laboratoires:'Fè analiz'},
+  kinds:{pharmacie:'Famasi',hopital:'Lopital',clinique:'Klinik',laboratoire:'Laboratwa',urgence:'Nimewo ijans',guide:'Gid sekou'},
+  sosTitle:'Ou gen yon ijans ?', sosText:'Peze sou yon nimewo pou rele.',
+  noSos:'Poko gen nimewo ki verifye. Ale nan lopital ki pi pre a oswa mande yon moun mennen ou.',
+  seeHospitals:'Wè lopital yo', allNumbers:'Tout nimewo yo',
+  find:'Jwenn sa ki toupre ou', zone:'Pòtoprens ak zòn ozalantou',
+  aidTitle:'Premye sekou', aidText:'Sa pou fè pandan w ap tann sekou.',
+  aidEmpty:'Yon pwofesyonèl sante ap reli gid yo. Y ap parèt isit la apre validasyon.',
+  aidNote:'Gid sa yo pa ranplase yon fòmasyon premye sekou ni konsèy yon pwofesyonèl.',
+  steps:'Sa pou w fè', warn:'Atansyon', source:'Sous', reviewed:'Moun ki reli l', otherGuides:'Tout gid yo',
+  search:'Chèche yon non, yon katye, yon sèvis', allCommunes:'Tout komin yo', commune:'Komin', open24:'Louvri 24 sou 24', only24:'24 sou 24 sèlman',
+  call:'Rele', report:'Siyale yon erè', verified:'Verifye jou {d}', notVerified:'Pa gen dat verifikasyon',
+  callFirst:'Rele anvan ou deplase : lè ak sèvis yo ka chanje.',
+  results:'{n} rezilta', none:'Poko gen fich ki koresponn.', addOne:'Pwopoze yon etablisman',
+  emTitle:'Nimewo ijans', everywhere:'Tout peyi a',
+  sugTitle:'Pwopoze oswa korije', sugText:'Nou verifye pwopozisyon yo anvan yo parèt sou sit la.',
+  fType:'Kisa ou vle fè ?', add:'Ajoute yon etablisman oswa yon nimewo', fix:'Siyale yon erè',
+  fKind:'Kategori', fPlace:'Non etablisman an oswa sèvis la', fCommune:'Komin', fDetails:'Detay',
+  fDetailsHint:'Adrès, telefòn, lè, oswa sa ki pa bon. Pa ekri okenn enfòmasyon sou sante w.',
+  fName:'Non ou', fContact:'Telefòn oswa imèl', optional:'pa obligatwa', choose:'Chwazi', send:'Voye', sending:'N ap voye…',
+  req:'Fòk ou ranpli sa a.', short:'Bay plis detay.',
+  sent:'Mèsi. N ap verifye pwopozisyon ou.', failed:'Mesaj la pa pase. Verifye koneksyon an epi eseye ankò.',
+  offline:'Pa gen koneksyon : men dènye enfòmasyon ki te anrejistre sou telefòn sa a.',
+  offlineNone:'Nou pa ka chaje enfòmasyon yo. Verifye koneksyon ou.', retry:'Eseye ankò', loading:'N ap chaje…',
+  notFound:'Paj sa a pa egziste.', backHome:'Tounen nan akèy',
+  tagline:'Jwenn swen pi vit.', project:'Yon pwojè Cosyn', info:'Sou nou ak vi prive',
+  disclaimer:'Cosyn Santé bay enfòmasyon pratik. Se pa yon sèvis medikal ni yon sèvis sekou.',
+  infoBlocks:[
+    ['Kisa Cosyn Santé ye','Yon anyè famasi, lopital, klinik ak laboratwa nan Pòtoprens ak zòn ozalantou, ak nimewo ijans epi jès premye sekou. Se yon pwojè Cosyn, yon antrepriz teknoloji ayisyen.'],
+    ['Verifikasyon enfòmasyon yo','Chak fich ka montre dat yo te verifye l. Yon enfòmasyon ka chanje : rele anvan ou deplase epi siyale nenpòt erè.'],
+    ['Done ou yo','Ou pa bezwen kont pou li sit la. Fòm nan anrejistre sa ou ekri, ak non ou ak kontak ou si ou bay yo. Se sèlman administratè sit la ki ka li yo. Ou ka mande pou efase yo nan adrès kontak la.'],
+    ['Sou telefòn ou','Sit la kenbe lang ou chwazi a ak dènye enfòmasyon ou te gade yo, pou montre yo si koneksyon an koupe. Nou pa mete okenn cookie piblisite. Polis ekriti yo soti nan Google Fonts epi done yo sou Supabase.']
+  ]
+},
+en:{
+  nav:{home:'Home',directory:'Directory',emergency:'Emergency',aid:'First aid',suggest:'Suggest'},
+  groups:{pharmacies:'Pharmacies',hopitaux:'Hospitals and clinics',laboratoires:'Laboratories'},
+  groupHint:{pharmacies:'Get medicines',hopitaux:'See a doctor or get treated',laboratoires:'Have tests done'},
+  kinds:{pharmacie:'Pharmacy',hopital:'Hospital',clinique:'Clinic',laboratoire:'Laboratory',urgence:'Emergency number',guide:'First aid guide'},
+  sosTitle:'An emergency?', sosText:'Tap a number to call.',
+  noSos:'No verified number yet. Go to the nearest hospital or ask someone to take you there.',
+  seeHospitals:'See hospitals', allNumbers:'All numbers',
+  find:'Find care near you', zone:'Port-au-Prince and surroundings',
+  aidTitle:'First aid', aidText:'What to do while waiting for help.',
+  aidEmpty:'The guides are being reviewed by a health professional. They will appear here once approved.',
+  aidNote:'These guides do not replace first aid training or professional advice.',
+  steps:'What to do', warn:'Warning', source:'Source', reviewed:'Reviewed by', otherGuides:'All guides',
+  search:'Search a name, area or service', allCommunes:'All communes', commune:'Commune', open24:'Open 24 hours', only24:'24 hours only',
+  call:'Call', report:'Report an error', verified:'Checked on {d}', notVerified:'No check date given',
+  callFirst:'Call before you go: opening hours and services can change.',
+  results:'{n} result(s)', none:'No listing matches yet.', addOne:'Suggest a place',
+  emTitle:'Emergency numbers', everywhere:'Nationwide',
+  sugTitle:'Suggest or correct', sugText:'Suggestions are checked before they appear on the site.',
+  fType:'What would you like to do?', add:'Add a place or a number', fix:'Report an error',
+  fKind:'Category', fPlace:'Name of the place or service', fCommune:'Commune', fDetails:'Details',
+  fDetailsHint:'Address, phone, hours or what is wrong. Do not write anything about your health.',
+  fName:'Your name', fContact:'Phone or email', optional:'optional', choose:'Choose', send:'Send', sending:'Sending…',
+  req:'This field is required.', short:'Add a little more detail.',
+  sent:'Thank you. Your suggestion will be checked.', failed:'Sending failed. Check your connection and try again.',
+  offline:'No connection: showing the last information saved on this phone.',
+  offlineNone:'The information could not be loaded. Check your connection.', retry:'Try again', loading:'Loading…',
+  notFound:'This page does not exist.', backHome:'Back to home',
+  tagline:'Find care, faster.', project:'A Cosyn project', info:'About and privacy',
+  disclaimer:'Cosyn Santé provides practical information. It is not a medical or emergency service.',
+  infoBlocks:[
+    ['What Cosyn Santé is','A directory of pharmacies, hospitals, clinics and laboratories in Port-au-Prince and surroundings, with emergency numbers and first aid steps. It is a project by Cosyn, a Haitian technology company.'],
+    ['Checking information','Each listing can show the date it was checked. Information can become wrong: call before you go and report any error.'],
+    ['Your data','No account is needed to read the site. The form saves what you write, plus your name and contact if you give them. Only the site administrator can read it. Ask for deletion at the contact address.'],
+    ['On your phone','The site keeps your language and the last information you viewed, to show them again if the connection drops. We add no advertising cookies. Fonts come from Google Fonts and data is hosted by Supabase.']
+  ]
+}};
+
+const COMMUNES = ['Port-au-Prince','Delmas','Pétion-Ville','Tabarre','Carrefour','Cité Soleil','Croix-des-Bouquets','Kenscoff','Gressier','Autre'];
+const ZONES = ['Tout le pays', ...COMMUNES.slice(0,-1)];
+const KINDS = {pharmacie:'Pharmacie', hopital:'Hôpital', clinique:'Clinique', laboratoire:'Laboratoire'};
+const PKINDS = Object.assign({}, KINDS, {urgence:'Numéro d’urgence', guide:'Guide de secours'});
+const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset()*60000).toISOString().slice(0,10); };
+const frDate = d => d ? String(d).split('-').reverse().join('/') : 'jamais';
+
+async function loadAll(){
+  const [places, numbers, guides, proposals, texts, set] = await Promise.all([
+    rest('sante_places?select=*&order=name&limit=2000'),
+    rest('sante_emergency?select=*&order=sort,zone,label'),
+    rest('sante_guides?select=*&order=sort'),
+    rest('sante_submissions?select=*&order=created_at.desc&limit=300'),
+    rest('sante_texts?select=lang,key,value'),
+    rest('site_settings?select=data&id=eq.1')
+  ]);
+  Object.assign(db, {places, numbers, guides, proposals, texts, settings:(set[0] && set[0].data) || {}});
+  if(!guides.length) db.guides = (await write('sante_guides', 'POST', DRAFTS.map(g => Object.assign({published:false}, g)))).sort((a,b) => a.sort - b.sort);
+}
+
+const TABS = [['start','Départ'],['proposals','Propositions'],['places','Lieux'],['numbers','Urgences'],['guides','Guides'],['texts','Textes']];
+function render(){
+  const pending = db.proposals.filter(p => !p.done).length;
+  $('#tabs').hidden = false;
+  $('#tabs .wrap').innerHTML = TABS.map(([k,n]) => `<button type="button" data-tab="${k}"${k === tab ? ' aria-current="page"' : ''}>${n}${k === 'proposals' && pending ? ` (${pending})` : ''}</button>`).join('');
+  ({start:viewStart, proposals:viewProposals, places:viewPlaces, numbers:viewNumbers, guides:viewGuides, texts:viewTexts})[tab]();
+}
+const go = k => { if(!leave()) return; tab = k; render(); window.scrollTo(0,0); };
+const tag = on => `<span class="tag${on ? '' : ' off'}">${on ? 'Publié' : 'Brouillon'}</span>`;
+const options = (list, value) => list.map(([v,n]) => `<option value="${esc(v)}"${v === value ? ' selected' : ''}>${esc(n)}</option>`).join('');
+const field = (name, label, value, max, extra='', hint='') => `<label>${label}${hint ? ` <small>${hint}</small>` : ''}<input type="text" name="${name}" maxlength="${max}" value="${esc(value)}" ${extra}></label>`;
+const empty = text => `<div class="card"><p>${text}</p></div>`;
+
+/* ============================== DÉPART ================================= */
+const MANUAL = [['numbers','J’ai appelé chaque numéro d’urgence publié'],['places','J’ai vérifié les fiches publiées'],['guides','Un professionnel de santé a relu les guides'],['creole','Le créole a été relu par une personne qui l’écrit bien'],['privacy','J’ai fait relire la page À propos et confidentialité'],['test','J’ai envoyé une proposition d’essai et je l’ai reçue'],['phones','J’ai testé le site sur de vrais téléphones']];
+function viewStart(){
+  const s = db.settings, checks = s.santeChecks || {};
+  const has = kinds => db.places.some(p => p.published && kinds.includes(p.kind));
+  const auto = [
+    ['numbers','Au moins un numéro d’urgence publié', db.numbers.some(n => n.published)],
+    ['places','Au moins un hôpital ou une clinique publié', has(['hopital','clinique'])],
+    ['places','Au moins une pharmacie publiée', has(['pharmacie'])],
+    ['places','Au moins un laboratoire publié', has(['laboratoire'])],
+    ['guides','Au moins un guide de secours publié', db.guides.some(g => g.published)],
+    ['', 'E-mail de contact renseigné', !!s.email]];
+  const done = auto.filter(x => x[2]).length + MANUAL.filter(([k]) => checks[k]).length;
+  const old = [...db.places, ...db.numbers].filter(x => x.published && (!x.verified_on || Date.now() - new Date(x.verified_on) > 180*864e5)).length;
+  $('#app').innerHTML = `
+    <div class="card"><h1>Avant d’ouvrir au public</h1><p><span class="tag">${done} sur ${auto.length + MANUAL.length}</span></p>
+      ${auto.map(([k,n,ok]) => `<div class="row"><p>${ok ? '✅' : '⬜'} ${n}</p>${!ok && k ? `<button type="button" class="btn" data-go="${k}">Ouvrir</button>` : ''}</div>`).join('')}
+      <p class="muted">Ces points se cochent seuls quand vous publiez des fiches. L’e-mail de contact se règle dans l’administration du site Cosyn, onglet Réglages.</p></div>
+    <div class="card"><h2>À vérifier vous-même</h2>
+      ${MANUAL.map(([k,n]) => `<label class="check"><input type="checkbox" data-check="${k}"${checks[k] ? ' checked' : ''}><span>${n}</span></label>`).join('')}</div>
+    ${old ? `<div class="card"><h2>${old} fiche(s) à revérifier</h2><p class="muted">Publiées sans date de vérification, ou vérifiées il y a plus de six mois.</p></div>` : ''}`;
+  $$('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
+  $$('[data-check]').forEach(c => c.addEventListener('change', () => { const value = c.checked; run(c, async () => {
+    /* relit les réglages avant d'écrire, pour ne rien effacer de ceux du site Cosyn */
+    const fresh = (await rest('site_settings?select=data&id=eq.1'))[0].data || {};
+    const data = Object.assign({}, fresh, {santeChecks:Object.assign({}, fresh.santeChecks, {[c.dataset.check]:value})});
+    await write('site_settings?id=eq.1', 'PATCH', {data});
+    db.settings = data; viewStart();
+  }, 'Enregistré'); }));
+}
+
+/* ============================ PROPOSITIONS ============================= */
+function viewProposals(){
+  $('#app').innerHTML = `<div class="row"><h1>Propositions du public</h1><button type="button" class="btn" id="reload">Actualiser</button></div>
+    ${db.proposals.length ? db.proposals.map(p => `<article class="card" data-id="${esc(p.id)}">
+      <div class="row"><span class="tag">${p.type === 'erreur' ? 'Erreur signalée' : 'Ajout'}</span><span class="tag${p.done ? ' off' : ''}">${p.done ? 'Traité' : 'Nouveau'}</span></div>
+      <div><h3>${esc(p.place_name)}</h3><p class="muted">${[PKINDS[p.place_kind], p.commune].filter(Boolean).map(esc).join(' · ')}<br>${new Date(p.created_at).toLocaleString('fr-FR')}</p></div>
+      <p class="body">${esc(p.details)}</p>
+      ${p.sender_name || p.contact ? `<p class="muted">${[p.sender_name, p.contact].filter(Boolean).map(esc).join(' · ')}</p>` : ''}
+      <div class="btns">
+        ${p.type === 'ajout' && KINDS[p.place_kind] ? '<button type="button" class="btn primary" data-make>Créer la fiche</button>' : ''}
+        ${p.type === 'erreur' && KINDS[p.place_kind] ? '<button type="button" class="btn primary" data-fix>Voir la fiche</button>' : ''}
+        <button type="button" class="btn" data-done>${p.done ? 'Marquer nouveau' : 'Marquer traité'}</button>
+        <button type="button" class="btn danger" data-del>Supprimer</button></div>
+    </article>`).join('') : empty('Aucune proposition pour le moment. Les envois du formulaire public apparaîtront ici.')}`;
+  $('#reload').addEventListener('click', e => run(e.target, async () => { await loadAll(); render(); }, 'Liste à jour'));
+  $$('article[data-id]').forEach(card => {
+    const p = db.proposals.find(x => x.id === card.dataset.id), on = (s,f) => { const b = $(s, card); if(b) b.addEventListener('click', () => f(b)); };
+    on('[data-make]', () => { tab = 'places'; render(); editPlace(null, {kind:p.place_kind, name:p.place_name, commune:p.commune}, p.details); });
+    on('[data-fix]', () => { search = p.place_name; kindFilter = ''; tab = 'places'; render(); window.scrollTo(0,0); });
+    on('[data-done]', b => run(b, async () => { await write('sante_submissions?id=eq.' + p.id, 'PATCH', {done:!p.done}); p.done = !p.done; render(); }));
+    on('[data-del]', b => { if(confirm('Supprimer définitivement cette proposition ?')) run(b, async () => {
+      await write('sante_submissions?id=eq.' + p.id, 'DELETE'); db.proposals = db.proposals.filter(x => x !== p); render(); }, 'Supprimée'); });
+  });
+}
+
+/* Publier, retirer, supprimer : commun aux lieux et aux numéros */
+function actions(table, key, redraw){
+  $$('article[data-id]').forEach(card => {
+    const x = db[key].find(r => r.id === card.dataset.id);
+    $('[data-edit]', card).addEventListener('click', () => (key === 'places' ? editPlace : editNumber)(x));
+    $('[data-pub]', card).addEventListener('click', e => {
+      if(!x.published && !x.verified_on && !confirm('Aucune date de vérification. Publier quand même ?')) return;
+      run(e.target, async () => { Object.assign(x, (await write(table + '?id=eq.' + x.id, 'PATCH', {published:!x.published}))[0]); redraw(); }, x.published ? 'Retiré du site' : 'Publié');
+    });
+    $('[data-del]', card).addEventListener('click', e => { if(confirm('Supprimer définitivement cette fiche ?')) run(e.target, async () => {
+      await write(table + '?id=eq.' + x.id, 'DELETE'); db[key] = db[key].filter(r => r !== x); redraw(); }, 'Supprimée'); });
+  });
+}
+const rowButtons = x => `<div class="btns"><button type="button" class="btn" data-edit>Modifier</button><button type="button" class="btn${x.published ? '' : ' primary'}" data-pub>${x.published ? 'Retirer du site' : 'Publier'}</button><button type="button" class="btn danger" data-del>Supprimer</button></div>`;
+
+/* ================================ LIEUX ================================ */
+let search = '', kindFilter = '';
+function viewPlaces(){
+  $('#app').innerHTML = `<div class="row"><h1>Établissements</h1><button type="button" class="btn primary" id="new">Nouvelle fiche</button></div>
+    <input type="text" id="search" aria-label="Chercher" placeholder="Chercher un nom ou une commune" value="${esc(search)}">
+    <select id="kind" aria-label="Catégorie">${options([['','Toutes les catégories'], ...Object.entries(KINDS)], kindFilter)}</select>
+    <div class="stack" id="rows"></div>`;
+  const rows = () => {
+    const q = search.toLowerCase();
+    const list = db.places.filter(p => (!kindFilter || p.kind === kindFilter) && (!q || (p.name + ' ' + p.commune).toLowerCase().includes(q)));
+    $('#rows').innerHTML = list.length ? list.map(p => `<article class="card" data-id="${esc(p.id)}">
+      <div class="row"><span class="tag">${KINDS[p.kind]}</span>${tag(p.published)}</div>
+      <div><h3>${esc(p.name)}</h3><p class="muted">${esc(p.commune)}${p.phone ? ' · ' + esc(p.phone) : ''}<br>Vérifié : ${frDate(p.verified_on)}</p></div>
+      ${rowButtons(p)}</article>`).join('') : empty(db.places.length ? 'Aucune fiche ne correspond.' : 'Aucune fiche. Appuyez sur « Nouvelle fiche » pour ajouter votre premier établissement.');
+    actions('sante_places', 'places', rows);
+  };
+  rows();
+  $('#new').addEventListener('click', () => editPlace(null));
+  $('#search').addEventListener('input', e => { search = e.target.value; rows(); });
+  $('#kind').addEventListener('change', e => { kindFilter = e.target.value; rows(); });
+}
+
+/* Ouvre un formulaire, l'enregistre et revient à la liste */
+function openForm(html, save, back, message){
+  $('#app').innerHTML = `<form class="card" id="edit">${html}<div class="btns"><button class="btn primary">Enregistrer</button><button type="button" class="btn" id="cancel">Annuler</button></div></form>`;
+  window.scrollTo(0,0);
+  const form = $('#edit');
+  form.addEventListener('input', () => dirty = true);
+  $('#cancel').addEventListener('click', () => { if(leave()) back(); });
+  const now = $('#now'); if(now) now.addEventListener('click', () => { form.elements.verified_on.value = today(); dirty = true; });
+  form.addEventListener('submit', e => { e.preventDefault(); run($('button.primary', form), async () => { await save(form); dirty = false; back(); }, message); });
+}
+const verifiedField = v => `<label>Vérifié le <small>Le jour où vous avez appelé ou visité.</small><input type="date" name="verified_on" max="${today()}" value="${esc(v || '')}"></label><div class="btns"><button type="button" class="btn" id="now">Vérifié aujourd’hui</button></div>`;
+const publishedBox = v => `<label class="check"><input type="checkbox" name="published"${v ? ' checked' : ''}><span>Publier sur le site</span></label>`;
+
+function editPlace(p, preset={}, note=''){
+  const v = p || preset, f = (n) => v[n] || '';
+  openForm(`<h1>${p ? 'Modifier la fiche' : 'Nouvelle fiche'}</h1>
+    ${note ? `<div class="card"><h3>Ce que la personne a écrit</h3><p class="body">${esc(note)}</p></div>` : ''}
+    <label>Catégorie<select name="kind">${options(Object.entries(KINDS), v.kind || 'pharmacie')}</select></label>
+    ${field('name','Nom',f('name'),160,'required minlength="2"')}
+    <label>Commune<select name="commune" required>${options([['','Choisir'], ...COMMUNES.map(c => [c,c])], f('commune'))}</select></label>
+    ${field('address','Adresse',f('address'),300)}
+    ${field('phone','Téléphone',f('phone'),40,'inputmode="tel"')}
+    ${field('phone2','Autre téléphone',f('phone2'),40,'inputmode="tel"','facultatif')}
+    ${field('hours','Horaires',f('hours'),200,'','Exemple : lundi au samedi, 8 h à 17 h')}
+    <label class="check"><input type="checkbox" name="open24"${v.open24 ? ' checked' : ''}><span>Ouvert 24 h/24</span></label>
+    <label>Services <small>facultatif</small><textarea name="services" maxlength="600">${esc(f('services'))}</textarea></label>
+    ${verifiedField(v.verified_on)}${publishedBox(v.published)}`,
+  async form => {
+    const el = form.elements, row = {};
+    ['kind','name','commune','address','phone','phone2','hours','services'].forEach(k => row[k] = el[k].value.trim());
+    Object.assign(row, {open24:el.open24.checked, published:el.published.checked, verified_on:el.verified_on.value || null});
+    if(p) Object.assign(p, (await write('sante_places?id=eq.' + p.id, 'PATCH', row))[0]);
+    else db.places.push((await write('sante_places', 'POST', row))[0]);
+    db.places.sort((a,b) => a.name.localeCompare(b.name));
+  }, viewPlaces, 'Fiche enregistrée');
+}
+
+/* ============================== URGENCES =============================== */
+function viewNumbers(){
+  $('#app').innerHTML = `<div class="row"><h1>Numéros d’urgence</h1><button type="button" class="btn primary" id="new">Nouveau numéro</button></div>
+    <p class="muted">Les quatre premiers numéros, selon l’ordre choisi, apparaissent sur l’accueil.</p><div class="stack" id="rows"></div>`;
+  const rows = () => {
+    $('#rows').innerHTML = db.numbers.length ? db.numbers.map(n => `<article class="card" data-id="${esc(n.id)}">
+      <div class="row"><span class="tag">${esc(n.zone)}</span>${tag(n.published)}</div>
+      <div><h3>${esc(n.label)}</h3><p class="muted">${esc(n.phone)} · ordre ${n.sort}<br>Vérifié : ${frDate(n.verified_on)}</p></div>
+      ${rowButtons(n)}</article>`).join('') : empty('Aucun numéro. Ajoutez seulement des numéros que vous avez appelés ou confirmés auprès du service.');
+    actions('sante_emergency', 'numbers', rows);
+  };
+  rows();
+  $('#new').addEventListener('click', () => editNumber(null));
+}
+function editNumber(n){
+  const v = n || {};
+  openForm(`<h1>${n ? 'Modifier le numéro' : 'Nouveau numéro'}</h1>
+    ${field('label','Service',v.label || '',120,'required minlength="2"','Exemple : ambulance, pompiers, police')}
+    ${field('phone','Numéro',v.phone || '',40,'required minlength="2" inputmode="tel"')}
+    <label>Zone<select name="zone">${options(ZONES.map(z => [z,z]), v.zone || 'Tout le pays')}</select></label>
+    <label>Ordre d’affichage <small>Le plus petit passe en premier.</small><input type="number" name="sort" min="0" max="999" value="${n ? n.sort : db.numbers.length + 1}" style="min-height:46px;padding:10px 12px;border:1px solid #CBD1D5;border-radius:10px"></label>
+    ${verifiedField(v.verified_on)}${publishedBox(v.published)}`,
+  async form => {
+    const el = form.elements;
+    const row = {label:el.label.value.trim(), phone:el.phone.value.trim(), zone:el.zone.value, sort:Number(el.sort.value) || 0, published:el.published.checked, verified_on:el.verified_on.value || null};
+    if(n) Object.assign(n, (await write('sante_emergency?id=eq.' + n.id, 'PATCH', row))[0]);
+    else db.numbers.push((await write('sante_emergency', 'POST', row))[0]);
+    db.numbers.sort((a,b) => a.sort - b.sort || a.zone.localeCompare(b.zone));
+  }, viewNumbers, 'Numéro enregistré');
+}
+
+/* ================================ GUIDES =============================== */
+function viewGuides(){
+  $('#app').innerHTML = `<h1>Premiers secours</h1>
+    <p class="muted">Ces brouillons s’appuient sur des sources de la Croix-Rouge britannique et du NHS. Faites relire chacun par un professionnel de santé, y compris le créole, avant de le publier.</p>
+    ${db.guides.map(g => `<article class="card"><div class="row">${tag(g.published)}<span class="muted">${g.reviewed_by ? 'Relu par ' + esc(g.reviewed_by) : 'Pas encore relu'}</span></div>
+      <h3>${esc(((g.content || {}).fr || {}).title)}</h3><div class="btns"><button type="button" class="btn" data-guide="${esc(g.slug)}">Lire et modifier</button></div></article>`).join('')}`;
+  $$('[data-guide]').forEach(b => b.addEventListener('click', () => editGuide(db.guides.find(g => g.slug === b.dataset.guide))));
+}
+function editGuide(g){
+  const block = l => { const c = g.content[l] || {}; return `
+    <label>Titre<input type="text" name="${l}.title" maxlength="120" value="${esc(c.title)}" required></label>
+    <label>Résumé<input type="text" name="${l}.summary" maxlength="200" value="${esc(c.summary)}"></label>
+    <label>Étapes <small>Une étape par ligne.</small><textarea name="${l}.steps" rows="12" maxlength="4000" required>${esc((c.steps || []).join('\n'))}</textarea></label>
+    <label>Attention <small>Un avertissement par ligne.</small><textarea name="${l}.warn" rows="6" maxlength="2000">${esc((c.warn || []).join('\n'))}</textarea></label>`; };
+  openForm(`<h1>Guide</h1>
+    <p class="muted">Source : <a href="${esc(/^https:\/\//.test(g.source_url) ? g.source_url : '#')}" target="_blank" rel="noopener noreferrer">${esc(g.source_name)}</a></p>
+    <h2>Français</h2>${block('fr')}
+    <details><summary>Créole</summary><div class="stack">${block('ht')}</div></details>
+    <details><summary>Anglais</summary><div class="stack">${block('en')}</div></details>
+    ${field('reviewed_by','Relu par',g.reviewed_by,120,'','Nom et métier, affichés sur le site')}
+    ${publishedBox(g.published)}`,
+  async form => {
+    const el = form.elements, lines = s => s.split('\n').map(x => x.trim()).filter(Boolean), content = {};
+    ['fr','ht','en'].forEach(l => content[l] = {title:el[l+'.title'].value.trim(), summary:el[l+'.summary'].value.trim(), steps:lines(el[l+'.steps'].value), warn:lines(el[l+'.warn'].value)});
+    const reviewed_by = el.reviewed_by.value.trim(), published = el.published.checked;
+    if(published && !reviewed_by && !confirm('Personne n’est indiqué comme relecteur. Une erreur dans un geste de secours peut blesser. Publier quand même ?')) throw new Error('Non enregistré. Décochez « Publier » ou indiquez le relecteur.');
+    Object.assign(g, (await write('sante_guides?slug=eq.' + g.slug, 'PATCH', {content, reviewed_by, published, updated_at:new Date().toISOString()}))[0]);
+  }, viewGuides, 'Guide enregistré');
+}
+
+/* =============================== TEXTES ================================ */
+const SECTIONS = [['sosTitle,sosText,noSos,seeHospitals,allNumbers,find,zone','Accueil'],['groups,groupHint,kinds,search,allCommunes,commune,open24,only24,call,report,verified,notVerified,callFirst,results,none,addOne','Annuaire'],['emTitle,everywhere,aidTitle,aidText,aidEmpty,aidNote,steps,warn,source,reviewed,otherGuides','Urgences et secours'],['sugTitle,sugText,fType,add,fix,fKind,fPlace,fCommune,fDetails,fDetailsHint,fName,fContact,optional,choose,send,sending,req,short,sent,failed','Formulaire Proposer'],['nav,tagline,project,info,disclaimer','Menu et pied de page'],['infoBlocks','À propos et confidentialité'],['offline,offlineNone,retry,loading,notFound,backHome','Messages du site']];
+let textLang = 'fr', textSection = SECTIONS[0][0];
+/* Liste toutes les chaînes d'un objet sous forme [chemin, valeur] */
+const leaves = (node, path) => typeof node === 'string' ? [[path, node]] : Object.entries(node).flatMap(([k,v]) => leaves(v, path + '.' + k));
+const marks = s => (s.match(/\{[a-z]+\}/g) || []);
+
+function viewTexts(){
+  const rows = textSection.split(',').flatMap(k => leaves(T[textLang][k], k));
+  const saved = new Map(db.texts.filter(r => r.lang === textLang).map(r => [r.key, r.value]));
+  $('#app').innerHTML = `<h1>Textes du site</h1>
+    <label>Langue<select id="tlang">${options([['fr','Français'],['ht','Kreyòl'],['en','English']], textLang)}</select></label>
+    <label>Partie<select id="tsec">${options(SECTIONS, textSection)}</select></label>
+    <p class="muted">Videz une case pour revenir au texte d’origine. Les guides de secours se modifient dans l’onglet Guides.</p>
+    <form class="card" id="texts">
+      ${rows.map(([key,def],i) => { const value = saved.has(key) ? saved.get(key) : def;
+        return `<label>${saved.has(key) ? '<span class="tag">Modifié</span>' : ''}${marks(def).length ? `<small>Gardez ${esc(marks(def).join(' '))} : le site le remplace par un nombre ou une date.</small>` : ''}<textarea data-key="${esc(key)}" maxlength="5000" aria-label="Texte ${i+1} : ${esc(def.slice(0,60))}" rows="${Math.min(9, Math.max(2, Math.ceil(value.length/34)))}">${esc(value)}</textarea></label>`; }).join('')}
+      <button class="btn primary">Enregistrer</button>
+    </form>`;
+  const form = $('#texts');
+  form.addEventListener('input', () => dirty = true);
+  const switchTo = (el, previous, apply) => el.addEventListener('change', () => { if(leave()){ apply(el.value); viewTexts(); } else el.value = previous; });
+  switchTo($('#tlang'), textLang, v => textLang = v);
+  switchTo($('#tsec'), textSection, v => textSection = v);
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const defaults = new Map(rows), upsert = [], remove = [];
+    for(const el of $$('textarea', form)){
+      const key = el.dataset.key, value = el.value.trim();
+      if(!value || value === defaults.get(key)){ if(saved.has(key)) remove.push(key); continue; }
+      const missing = marks(defaults.get(key)).filter(m => !value.includes(m));
+      if(missing.length){ toast('Il manque ' + missing.join(' ') + ' dans un texte.', true); el.focus(); return; }
+      if(value !== saved.get(key)) upsert.push({lang:textLang, key, value});
+    }
+    if(!upsert.length && !remove.length){ dirty = false; toast('Aucun changement'); return; }
+    run($('button', form), async () => {
+      if(upsert.length) await write('sante_texts?on_conflict=lang,key', 'POST', upsert, ',resolution=merge-duplicates');
+      for(const key of remove) await write(`sante_texts?lang=eq.${textLang}&key=eq.${encodeURIComponent(key)}`, 'DELETE');
+      db.texts = await rest('sante_texts?select=lang,key,value');
+      dirty = false; viewTexts();
+    }, 'Textes enregistrés');
+  });
+}
+
+/* =============================== DÉMARRAGE ============================= */
+const leave = () => { if(dirty && !confirm('Quitter sans enregistrer vos changements ?')) return false; dirty = false; return true; };
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if(b) go(b.dataset.tab); });
+$('#logout').addEventListener('click', () => { if(leave()){ request('/auth/v1/logout', {method:'POST'}, session && session.access).catch(() => {}); signOut(); } });
+window.addEventListener('beforeunload', e => { if(dirty) e.preventDefault(); });
+if(session) enter().catch(e => { signOut(); toast(e.message, true); }); else showLogin();
+</script>
+</body>
+</html>
