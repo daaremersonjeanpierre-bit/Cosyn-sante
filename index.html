@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0E10">
+<title>Cosyn Santé | Pharmacies, hôpitaux, laboratoires et urgences</title>
+<meta name="description" content="Cosyn Santé aide à trouver une pharmacie, un hôpital, une clinique ou un laboratoire à Port-au-Prince et aux environs, avec les numéros d'urgence et les premiers secours.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='22 18 104 104'%3E%3Ccircle cx='74' cy='70' r='52' fill='%2317C964'/%3E%3Cpath d='M95.5 45A33 33 0 1 0 95.5 95' fill='none' stroke='%23fff' stroke-width='13' stroke-linecap='round'/%3E%3Ccircle cx='107' cy='70' r='8' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap">
+<style>
+/* ================= 1. JETONS ================= */
+:root{
+  --green:#17C964; --green-dark:#0B8F45; --green-soft:#E6F9EE;
+  --black:#0E0E10; --ink:#111114; --white:#FFFFFF; --soft:#F4F6F7;
+  --line:#E6E9EB; --muted:#5B6068; --error:#C62828;
+  --on-dark:rgba(255,255,255,.74);
+  --r:14px; --sh:0 8px 28px rgba(14,14,16,.08);
+  --f-title:Poppins,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --f-body:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --pad:20px; --space:64px;
+}
+@media (min-width:768px){:root{--pad:32px;--space:96px}}
+@media (min-width:1200px){:root{--space:120px}}
+
+/* ================= 2. BASE ================= */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:var(--f-body);color:var(--ink);background:var(--white);line-height:1.65;font-size:1rem;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+body.locked{overflow:hidden}
+h1,h2,h3{font-family:var(--f-title);line-height:1.18;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.15rem,6.4vw,4rem);font-weight:700;letter-spacing:-.035em;line-height:1.08}
+h2{font-size:clamp(1.65rem,3.6vw,2.5rem);font-weight:600}
+h3{font-size:1.15rem;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+p{text-wrap:pretty}
+a{color:inherit}
+ul{list-style:none}
+svg{display:block;flex:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+main:focus{outline:none}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+.section{padding:var(--space) 0}
+.section.soft{background:var(--soft)}
+.section.tight{padding-top:0}
+.muted{color:var(--muted)}
+.lead{font-size:clamp(1.05rem,1.8vw,1.2rem);color:var(--muted);max-width:62ch}
+.head{max-width:680px;margin-bottom:40px}
+.head p{margin-top:14px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-80px;z-index:200;background:var(--black);color:var(--white);padding:10px 16px;border-radius:10px}
+.skip:not(:focus){opacity:0;pointer-events:none}
+.skip:focus{top:12px}
+
+/* ================= 3. BOUTONS ET LIENS ================= */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:12px;border:1px solid transparent;font-weight:600;font-size:.95rem;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color .2s,border-color .2s,transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--green);color:var(--ink)}
+.btn-primary:hover{box-shadow:0 10px 24px rgba(23,201,100,.32)}
+.btn-secondary{background:var(--black);color:var(--white)}
+.btn-secondary:hover{box-shadow:var(--sh)}
+.btn-ghost{background:var(--white);color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-sm{min-height:42px;padding:9px 16px;font-size:.9rem}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.link{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:2px;text-underline-offset:6px}
+.link:hover{text-decoration-color:var(--ink)}
+
+/* ================= 4. EN-TÊTE ET MENU ================= */
+.header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid transparent;transition:box-shadow .25s,border-color .25s}
+.header.scrolled{box-shadow:var(--sh);border-color:var(--line)}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:72px;max-width:1280px}
+.logo{display:inline-flex;color:var(--ink);border-radius:10px}
+.logo svg{width:134px;height:52px;overflow:visible}
+.nav{display:none}
+.tools{display:none}
+.burger{display:inline-flex}
+.iconbtn{width:46px;height:46px;align-items:center;justify-content:center;border-radius:12px;border:1px solid var(--line);background:var(--white);cursor:pointer}
+@media (min-width:1140px){
+  .nav{display:flex;gap:2px}
+  .tools{display:flex;align-items:center;gap:10px}
+  .burger{display:none}
+}
+.nav a{padding:8px 10px;border-radius:10px;text-decoration:none;font-size:.89rem;font-weight:500;white-space:nowrap;transition:background-color .2s}
+.nav a:hover{background:var(--soft)}
+.nav a[aria-current="page"]{background:var(--green-soft);font-weight:600}
+.lang{height:42px;border:1px solid var(--line);border-radius:12px;background:var(--white);padding:0 8px;font-size:.88rem;font-weight:600;cursor:pointer}
+
+.menu{position:fixed;inset:0;z-index:100;background:var(--black);color:var(--white);display:flex;flex-direction:column;overflow-y:auto;padding:0 var(--pad) 32px;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
+.menu.open{visibility:visible;opacity:1}
+.menu .top{display:flex;justify-content:space-between;align-items:center;min-height:72px;flex:none}
+.menu .logo{color:var(--white)}
+.menu .iconbtn{display:inline-flex;background:transparent;border-color:rgba(255,255,255,.2);color:var(--white)}
+.menu nav{margin:20px 0 28px}
+.menu nav a{display:block;padding:11px 14px;margin:0 -14px;border-radius:12px;font-family:var(--f-title);font-size:1.45rem;font-weight:600;text-decoration:none}
+.menu nav a[aria-current="page"]{background:var(--green-soft);color:var(--ink)}
+.menu .langs{display:flex;gap:10px;margin-top:auto}
+.menu .langs button{flex:1;min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:transparent;color:var(--white);font-weight:600;cursor:pointer}
+.menu .langs button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--ink)}
+
+/* ================= 6. MISES EN PAGE ET CARTES ================= */
+.grid{display:grid;gap:18px;grid-template-columns:1fr}
+@media (min-width:620px){.g2,.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:980px){.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}}
+.split{display:grid;gap:40px}
+@media (min-width:900px){.split{grid-template-columns:1fr 1fr;gap:64px;align-items:start}}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0;transition:box-shadow .25s,border-color .25s,transform .25s}
+.card.lift:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:#D5DADD}
+.icon{width:46px;height:46px;border-radius:12px;background:var(--green-soft);color:var(--green-dark);display:flex;align-items:center;justify-content:center}
+.card p{color:var(--muted);font-size:.95rem}
+.card .foot{margin-top:auto;padding-top:8px}
+.num{font-family:var(--f-title);font-weight:800;font-size:2.6rem;line-height:1;color:var(--green-dark)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--white)}
+.status .dot{background:transparent;border:2px solid var(--muted)}
+.status.initial{background:var(--green-soft);border-color:var(--green)}
+.status.initial .dot{background:var(--green-dark);border-color:var(--green-dark)}
+.status.dev .dot{border-color:var(--green-dark)}
+.note{display:flex;gap:12px;align-items:flex-start;margin-top:24px;padding:16px 18px;border-radius:var(--r);background:var(--green-soft);font-size:.95rem}
+.note svg{margin-top:2px;color:var(--green-dark)}
+.banner{margin-bottom:28px;margin-top:0}
+
+.quote{font-family:var(--f-title);font-size:clamp(1.12rem,1.9vw,1.4rem);font-weight:500;line-height:1.6;letter-spacing:-.015em;border-left:4px solid var(--green);padding-left:22px}
+.dark{background-color:var(--black);color:var(--white);background-image:radial-gradient(rgba(23,201,100,.22) 1.4px,transparent 1.6px);background-size:22px 22px}
+.dark .lead,.dark p{color:var(--on-dark)}
+.vision{border-radius:var(--r);padding:clamp(26px,4vw,44px)}
+.vision h3{margin-bottom:14px;color:var(--green)}
+.vision p.big{font-family:var(--f-title);font-size:clamp(1.3rem,2.4vw,1.7rem);line-height:1.45;color:var(--white);font-weight:500}
+.commit{display:grid;gap:14px}
+.commit li{display:flex;gap:14px;padding:18px;border-radius:var(--r);border:1px solid rgba(255,255,255,.14);background:var(--black)}
+.commit li svg{color:var(--green);margin-top:3px}
+.commit strong{display:block;font-family:var(--f-title);font-weight:600}
+.commit span{color:var(--on-dark);font-size:.93rem}
+
+.cta{border-radius:var(--r);background:var(--green-soft);padding:clamp(28px,5vw,56px);display:grid;gap:24px;align-items:center}
+@media (min-width:860px){.cta{grid-template-columns:1fr auto}}
+.cta p{margin-top:10px;max-width:58ch;color:var(--muted)}
+
+/* ================= 8. PAGES INTÉRIEURES ================= */
+.page-head{padding:48px 0 40px;border-bottom:1px solid var(--line);background:var(--soft)}
+@media (min-width:768px){.page-head{padding:80px 0 64px}}
+.page-head h1{font-size:clamp(2rem,5vw,3.2rem);max-width:18ch}
+.page-head .lead{margin-top:18px}
+.prose h2{font-size:1.45rem;margin:40px 0 12px}
+.prose h2:first-child{margin-top:0}
+.prose p{color:var(--muted);margin-bottom:14px;max-width:68ch}
+.checks{display:grid;gap:14px}
+.checks li{display:flex;gap:12px}
+.checks svg{color:var(--green-dark);margin-top:3px}
+.info li{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line)}
+.info li:last-child{border:0}
+.info strong{display:block;font-size:.92rem}
+.info span{color:var(--muted);font-size:.93rem}
+
+/* ================= 9. FORMULAIRES ================= */
+.form{display:grid;gap:4px 16px;grid-template-columns:1fr;border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,4vw,32px);background:var(--white);box-shadow:var(--sh)}
+@media (min-width:620px){.form{grid-template-columns:1fr 1fr}.form .full{grid-column:1/-1}}
+.form>*{min-width:0}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-weight:600;font-size:.9rem}
+.req{color:var(--error)}
+.opt{font-weight:400;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;min-height:48px;padding:11px 14px;border:1px solid #CBD1D5;border-radius:10px;background:var(--white);font-size:1rem}
+.field textarea{min-height:130px;resize:vertical}
+.field input,.field select,.field textarea{scroll-margin:130px 0 40px}
+.field [aria-invalid="true"]{border-color:var(--error);background:#FFF8F8}
+.err{min-height:22px;color:var(--error);font-size:.83rem;font-weight:500;line-height:1.4}
+.hint{font-size:.85rem;color:var(--muted)}
+.success{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-radius:12px;background:var(--green-soft);border:1px solid var(--green);font-weight:600;font-size:.95rem}
+.success svg{color:var(--green-dark);margin-top:2px}
+.success:empty{display:none}
+.success.failed{background:#FFF3F3;border-color:var(--error)}
+.success.failed svg{color:var(--error)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.prose p{white-space:pre-line}
+
+/* ================= 10. PIED DE PAGE ================= */
+.footer{background:var(--black);color:var(--white);padding:64px 0 32px}
+.footer .cols{display:grid;gap:36px}
+@media (min-width:640px){.footer .cols{grid-template-columns:1fr 1fr}}
+@media (min-width:960px){.footer .cols{grid-template-columns:1.6fr 1fr 1fr 1fr}}
+.footer .logo{color:var(--white);margin-left:-10px}
+.footer h2{font-size:1rem;margin-bottom:12px;letter-spacing:0}
+.footer li a{display:inline-block;padding:5px 0;text-decoration:none;color:var(--on-dark);font-size:.93rem}
+.footer li a:hover{color:var(--green)}
+.footer .tagline{color:var(--on-dark);margin-top:8px;max-width:28ch}
+.socials{display:flex;gap:10px;flex-wrap:wrap}
+.socials .soc{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;width:46px;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:transparent;color:var(--white);font-weight:700;font-size:.9rem;cursor:pointer;transition:background-color .2s,color .2s}
+.socials .soc:hover{background:var(--green);color:var(--ink)}
+.legal{border-top:1px solid rgba(255,255,255,.12);margin-top:48px;padding-top:24px;font-size:.85rem;color:var(--on-dark);display:grid;gap:6px}
+
+.toast{position:fixed;left:16px;right:16px;bottom:16px;margin:0 auto;max-width:440px;z-index:150;background:var(--black);color:var(--white);padding:14px 18px;border-radius:12px;box-shadow:var(--sh);border:1px solid var(--green);font-size:.92rem;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.toast.show{opacity:1;visibility:visible}
+
+/* ================= 11. ANIMATIONS ================= */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.rv.in{opacity:1;transform:none}
+.card.lift.rv.in:hover{transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+
+/* ================= COSYN SANTÉ ================= */
+.brand{display:flex;align-items:center;gap:6px;text-decoration:none;color:inherit;border-radius:10px}
+.brand .logo svg{width:112px;height:44px}
+.chip{font-family:var(--f-title);font-weight:700;font-size:.95rem;background:var(--green-soft);border-radius:999px;padding:3px 11px;color:var(--ink)}
+.header .wrap{height:64px}
+.nav{gap:4px}
+@media (min-width:860px){.nav{display:flex}}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(5,1fr);background:var(--white);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:50px;justify-content:center;border-radius:12px;text-decoration:none;font-size:.72rem;font-weight:600;text-align:center;line-height:1.2}
+.tabbar a[aria-current="page"]{background:var(--green-soft)}
+body{padding-bottom:74px}
+@media (min-width:860px){.tabbar{display:none}body{padding-bottom:0}}
+.toast{bottom:90px}
+.page{padding-top:28px;padding-bottom:64px}
+.page h1{font-size:clamp(1.7rem,5vw,2.6rem);margin-bottom:10px}
+.page h2{font-size:1.3rem;margin:34px 0 14px}
+.sos{border-radius:var(--r);padding:clamp(20px,4vw,36px);display:grid;gap:16px}
+.sos h1{color:var(--white);margin:0}
+.calls{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:700px){.calls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.callrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 16px;border-radius:12px;background:var(--white);color:var(--ink);text-decoration:none;border:1px solid var(--line);min-height:72px}
+.callrow strong{display:block;font-family:var(--f-title);font-weight:600;line-height:1.3}
+.callrow span{display:block;font-size:.88rem;color:var(--muted)}
+.callrow .go{flex:none;width:48px;height:48px;border-radius:12px;background:var(--green);display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.dark .callrow span{color:var(--muted)}
+.callrow span.go,.dark .callrow span.go{display:flex;color:var(--ink)}
+.list{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:760px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.item{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--white);text-decoration:none;min-width:0}
+.item strong{display:block;font-family:var(--f-title);font-weight:600;line-height:1.3}
+.item span{display:block;color:var(--muted);font-size:.9rem}
+.item span.icon{display:flex;flex:none;color:var(--green-dark)}
+.place{gap:10px}
+.place p{font-size:.93rem}
+.place .btns{margin-top:auto;padding-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:.78rem;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--soft);border:1px solid var(--line)}
+.pill.on{background:var(--green-soft);border-color:var(--green)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 14px}
+.seg a{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border-radius:12px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:.9rem}
+.seg a[aria-current="page"]{background:var(--black);border-color:var(--black);color:var(--white)}
+.filters{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);margin-bottom:18px}
+@media (min-width:700px){.filters{grid-template-columns:2fr 1fr auto}}
+.filters input[type=search],.filters select{min-height:48px;padding:10px 14px;border:1px solid #CBD1D5;border-radius:10px;background:var(--white);font-size:1rem;width:100%}
+.toggle{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.92rem;min-height:48px}
+.toggle input{width:22px;height:22px;accent-color:var(--green-dark)}
+.empty{border:1px dashed #CBD1D5;border-radius:var(--r);padding:24px;display:grid;gap:14px;justify-items:start}
+.steps{counter-reset:s;display:grid;gap:14px;margin-top:22px}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;font-size:1.08rem;line-height:1.55}
+.steps li::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:10px;background:var(--green);font-family:var(--f-title);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.warns{margin-top:24px;border-left:4px solid var(--error);background:#FFF5F5;border-radius:0 var(--r) var(--r) 0;padding:16px 18px}
+.warns li{margin-bottom:8px}
+.warns li:last-child{margin-bottom:0}
+.narrow{max-width:760px}
+.updated{font-size:.83rem;color:var(--muted);margin-top:10px}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGO COSYN (définition unique) ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="cosynGreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3BE383"/>
+      <stop offset="55%" stop-color="#17C964"/>
+      <stop offset="100%" stop-color="#0B8F45"/>
+    </linearGradient>
+    <filter id="cosynShadow" x="-60%" y="-60%" width="220%" height="220%">
+      <feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#0B8F45" flood-opacity="0.30"/>
+    </filter>
+    <clipPath id="cosynClip">
+      <circle cx="74" cy="70" r="52"/>
+    </clipPath>
+    <symbol id="cosyn-logo" viewBox="0 0 360 140">
+      <g filter="url(#cosynShadow)">
+        <g clip-path="url(#cosynClip)">
+          <circle cx="74" cy="70" r="52" fill="url(#cosynGreen)"/>
+          <ellipse cx="60" cy="46" rx="34" ry="22" fill="#ffffff" opacity="0.18" transform="rotate(-28 60 46)"/>
+        </g>
+      </g>
+      <path d="M95.5 45 A33 33 0 1 0 95.5 95" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round"/>
+      <circle cx="107" cy="70" r="8" fill="#ffffff"/>
+      <text x="156" y="92.5" font-family="Poppins, 'Segoe UI', system-ui, sans-serif" font-size="64" font-weight="600" letter-spacing="-1.5" fill="currentColor">Cosyn</text>
+    </symbol>
+  </defs>
+</svg>
+
+<button type="button" class="skip" id="skip"></button>
+<header class="header" id="header"></header>
+<main id="main" tabindex="-1"></main>
+<footer class="footer" id="footer"></footer>
+<nav class="tabbar" id="tabbar" aria-label="Navigation"></nav>
+<noscript><p style="padding:24px;font-family:system-ui">Ce site a besoin de JavaScript pour s'afficher.</p></noscript>
+
+<script>
+'use strict';
+const API = 'https://cuszjnoyrcxmlxyirrvy.supabase.co/rest/v1/';
+const KEY = 'sb_publishable_atPNJDHDFN56kEeLzqhJYA_D-hGKD6X'; /* clé publique : la protection vient des règles de la base */
+const MAIN_SITE = 'https://cosyn.vercel.app/';
+const COMMUNES = ['Port-au-Prince','Delmas','Pétion-Ville','Tabarre','Carrefour','Cité Soleil','Croix-des-Bouquets','Kenscoff','Gressier','Autre'];
+const KINDS = ['pharmacie','hopital','clinique','laboratoire'];
+const GROUPS = {pharmacies:['pharmacie'], hopitaux:['hopital','clinique'], laboratoires:['laboratoire']};
+
+const T = {
+fr:{
+  nav:{home:'Accueil',directory:'Annuaire',emergency:'Urgences',aid:'Secours',suggest:'Proposer'},
+  groups:{pharmacies:'Pharmacies',hopitaux:'Hôpitaux et cliniques',laboratoires:'Laboratoires'},
+  groupHint:{pharmacies:'Trouver des médicaments',hopitaux:'Consulter ou se faire soigner',laboratoires:'Faire des analyses'},
+  kinds:{pharmacie:'Pharmacie',hopital:'Hôpital',clinique:'Clinique',laboratoire:'Laboratoire',urgence:'Numéro d’urgence',guide:'Guide de secours'},
+  sosTitle:'Une urgence ?', sosText:'Touchez un numéro pour appeler.',
+  noSos:'Aucun numéro vérifié pour le moment. Allez à l’hôpital le plus proche ou demandez à quelqu’un de vous y conduire.',
+  seeHospitals:'Voir les hôpitaux', allNumbers:'Tous les numéros',
+  find:'Trouver près de chez vous', zone:'Port-au-Prince et environs',
+  aidTitle:'Premiers secours', aidText:'Les gestes à faire en attendant les secours.',
+  aidEmpty:'Les guides sont en cours de relecture par un professionnel de santé. Ils apparaîtront ici après validation.',
+  aidNote:'Ces guides ne remplacent pas une formation aux premiers secours ni l’avis d’un professionnel.',
+  steps:'Ce qu’il faut faire', warn:'Attention', source:'Source', reviewed:'Relu par', otherGuides:'Tous les guides',
+  search:'Chercher un nom, un quartier, un service', allCommunes:'Toutes les communes', commune:'Commune', open24:'Ouvert 24 h/24', only24:'24 h/24 seulement',
+  call:'Appeler', report:'Signaler une erreur', verified:'Vérifié le {d}', notVerified:'Date de vérification non indiquée',
+  callFirst:'Appelez avant de vous déplacer : les horaires et les services peuvent changer.',
+  results:'{n} résultat(s)', none:'Aucune fiche ne correspond pour le moment.', addOne:'Proposer un établissement',
+  emTitle:'Numéros d’urgence', everywhere:'Tout le pays',
+  sugTitle:'Proposer ou corriger', sugText:'Vos propositions sont vérifiées avant d’apparaître sur le site.',
+  fType:'Que voulez-vous faire ?', add:'Ajouter un établissement ou un numéro', fix:'Signaler une erreur',
+  fKind:'Catégorie', fPlace:'Nom de l’établissement ou du service', fCommune:'Commune', fDetails:'Détails',
+  fDetailsHint:'Adresse, téléphone, horaires ou ce qui est faux. N’écrivez aucune information sur votre santé.',
+  fName:'Votre nom', fContact:'Téléphone ou e-mail', optional:'facultatif', choose:'Choisir', send:'Envoyer', sending:'Envoi…',
+  req:'Ce champ est obligatoire.', short:'Ajoutez un peu plus de détails.',
+  sent:'Merci. Votre proposition sera vérifiée.', failed:'L’envoi a échoué. Vérifiez votre connexion et réessayez.',
+  offline:'Pas de connexion : voici les dernières informations enregistrées sur ce téléphone.',
+  offlineNone:'Impossible de charger les informations. Vérifiez votre connexion.', retry:'Réessayer', loading:'Chargement…',
+  notFound:'Cette page n’existe pas.', backHome:'Retour à l’accueil',
+  tagline:'Trouver un soin, plus vite.', project:'Un projet de Cosyn', info:'À propos et confidentialité',
+  disclaimer:'Cosyn Santé donne des informations pratiques. Ce n’est pas un service médical ni un service de secours.',
+  infoBlocks:[
+    ['Ce qu’est Cosyn Santé','Un annuaire des pharmacies, hôpitaux, cliniques et laboratoires de Port-au-Prince et des environs, avec des numéros d’urgence et des gestes de premiers secours. C’est un projet de Cosyn, entreprise technologique haïtienne.'],
+    ['Vérification des informations','Chaque fiche peut afficher sa date de vérification. Une information peut devenir fausse : appelez avant de vous déplacer et signalez toute erreur.'],
+    ['Vos données','La consultation du site ne demande aucun compte. Le formulaire enregistre ce que vous écrivez, avec votre nom et votre contact si vous les donnez. Seul l’administrateur du site peut le lire. Demandez leur suppression à l’adresse de contact.'],
+    ['Sur votre téléphone','Le site garde la langue choisie et les dernières informations consultées, pour les réafficher si la connexion coupe. Nous n’ajoutons aucun cookie publicitaire. Les polices viennent de Google Fonts et les données sont hébergées chez Supabase.']
+  ]
+},
+ht:{
+  nav:{home:'Akèy',directory:'Anyè',emergency:'Ijans',aid:'Sekou',suggest:'Pwopoze'},
+  groups:{pharmacies:'Famasi',hopitaux:'Lopital ak klinik',laboratoires:'Laboratwa'},
+  groupHint:{pharmacies:'Jwenn medikaman',hopitaux:'Wè doktè oswa pran swen',laboratoires:'Fè analiz'},
+  kinds:{pharmacie:'Famasi',hopital:'Lopital',clinique:'Klinik',laboratoire:'Laboratwa',urgence:'Nimewo ijans',guide:'Gid sekou'},
+  sosTitle:'Ou gen yon ijans ?', sosText:'Peze sou yon nimewo pou rele.',
+  noSos:'Poko gen nimewo ki verifye. Ale nan lopital ki pi pre a oswa mande yon moun mennen ou.',
+  seeHospitals:'Wè lopital yo', allNumbers:'Tout nimewo yo',
+  find:'Jwenn sa ki toupre ou', zone:'Pòtoprens ak zòn ozalantou',
+  aidTitle:'Premye sekou', aidText:'Sa pou fè pandan w ap tann sekou.',
+  aidEmpty:'Yon pwofesyonèl sante ap reli gid yo. Y ap parèt isit la apre validasyon.',
+  aidNote:'Gid sa yo pa ranplase yon fòmasyon premye sekou ni konsèy yon pwofesyonèl.',
+  steps:'Sa pou w fè', warn:'Atansyon', source:'Sous', reviewed:'Moun ki reli l', otherGuides:'Tout gid yo',
+  search:'Chèche yon non, yon katye, yon sèvis', allCommunes:'Tout komin yo', commune:'Komin', open24:'Louvri 24 sou 24', only24:'24 sou 24 sèlman',
+  call:'Rele', report:'Siyale yon erè', verified:'Verifye jou {d}', notVerified:'Pa gen dat verifikasyon',
+  callFirst:'Rele anvan ou deplase : lè ak sèvis yo ka chanje.',
+  results:'{n} rezilta', none:'Poko gen fich ki koresponn.', addOne:'Pwopoze yon etablisman',
+  emTitle:'Nimewo ijans', everywhere:'Tout peyi a',
+  sugTitle:'Pwopoze oswa korije', sugText:'Nou verifye pwopozisyon yo anvan yo parèt sou sit la.',
+  fType:'Kisa ou vle fè ?', add:'Ajoute yon etablisman oswa yon nimewo', fix:'Siyale yon erè',
+  fKind:'Kategori', fPlace:'Non etablisman an oswa sèvis la', fCommune:'Komin', fDetails:'Detay',
+  fDetailsHint:'Adrès, telefòn, lè, oswa sa ki pa bon. Pa ekri okenn enfòmasyon sou sante w.',
+  fName:'Non ou', fContact:'Telefòn oswa imèl', optional:'pa obligatwa', choose:'Chwazi', send:'Voye', sending:'N ap voye…',
+  req:'Fòk ou ranpli sa a.', short:'Bay plis detay.',
+  sent:'Mèsi. N ap verifye pwopozisyon ou.', failed:'Mesaj la pa pase. Verifye koneksyon an epi eseye ankò.',
+  offline:'Pa gen koneksyon : men dènye enfòmasyon ki te anrejistre sou telefòn sa a.',
+  offlineNone:'Nou pa ka chaje enfòmasyon yo. Verifye koneksyon ou.', retry:'Eseye ankò', loading:'N ap chaje…',
+  notFound:'Paj sa a pa egziste.', backHome:'Tounen nan akèy',
+  tagline:'Jwenn swen pi vit.', project:'Yon pwojè Cosyn', info:'Sou nou ak vi prive',
+  disclaimer:'Cosyn Santé bay enfòmasyon pratik. Se pa yon sèvis medikal ni yon sèvis sekou.',
+  infoBlocks:[
+    ['Kisa Cosyn Santé ye','Yon anyè famasi, lopital, klinik ak laboratwa nan Pòtoprens ak zòn ozalantou, ak nimewo ijans epi jès premye sekou. Se yon pwojè Cosyn, yon antrepriz teknoloji ayisyen.'],
+    ['Verifikasyon enfòmasyon yo','Chak fich ka montre dat yo te verifye l. Yon enfòmasyon ka chanje : rele anvan ou deplase epi siyale nenpòt erè.'],
+    ['Done ou yo','Ou pa bezwen kont pou li sit la. Fòm nan anrejistre sa ou ekri, ak non ou ak kontak ou si ou bay yo. Se sèlman administratè sit la ki ka li yo. Ou ka mande pou efase yo nan adrès kontak la.'],
+    ['Sou telefòn ou','Sit la kenbe lang ou chwazi a ak dènye enfòmasyon ou te gade yo, pou montre yo si koneksyon an koupe. Nou pa mete okenn cookie piblisite. Polis ekriti yo soti nan Google Fonts epi done yo sou Supabase.']
+  ]
+},
+en:{
+  nav:{home:'Home',directory:'Directory',emergency:'Emergency',aid:'First aid',suggest:'Suggest'},
+  groups:{pharmacies:'Pharmacies',hopitaux:'Hospitals and clinics',laboratoires:'Laboratories'},
+  groupHint:{pharmacies:'Get medicines',hopitaux:'See a doctor or get treated',laboratoires:'Have tests done'},
+  kinds:{pharmacie:'Pharmacy',hopital:'Hospital',clinique:'Clinic',laboratoire:'Laboratory',urgence:'Emergency number',guide:'First aid guide'},
+  sosTitle:'An emergency?', sosText:'Tap a number to call.',
+  noSos:'No verified number yet. Go to the nearest hospital or ask someone to take you there.',
+  seeHospitals:'See hospitals', allNumbers:'All numbers',
+  find:'Find care near you', zone:'Port-au-Prince and surroundings',
+  aidTitle:'First aid', aidText:'What to do while waiting for help.',
+  aidEmpty:'The guides are being reviewed by a health professional. They will appear here once approved.',
+  aidNote:'These guides do not replace first aid training or professional advice.',
+  steps:'What to do', warn:'Warning', source:'Source', reviewed:'Reviewed by', otherGuides:'All guides',
+  search:'Search a name, area or service', allCommunes:'All communes', commune:'Commune', open24:'Open 24 hours', only24:'24 hours only',
+  call:'Call', report:'Report an error', verified:'Checked on {d}', notVerified:'No check date given',
+  callFirst:'Call before you go: opening hours and services can change.',
+  results:'{n} result(s)', none:'No listing matches yet.', addOne:'Suggest a place',
+  emTitle:'Emergency numbers', everywhere:'Nationwide',
+  sugTitle:'Suggest or correct', sugText:'Suggestions are checked before they appear on the site.',
+  fType:'What would you like to do?', add:'Add a place or a number', fix:'Report an error',
+  fKind:'Category', fPlace:'Name of the place or service', fCommune:'Commune', fDetails:'Details',
+  fDetailsHint:'Address, phone, hours or what is wrong. Do not write anything about your health.',
+  fName:'Your name', fContact:'Phone or email', optional:'optional', choose:'Choose', send:'Send', sending:'Sending…',
+  req:'This field is required.', short:'Add a little more detail.',
+  sent:'Thank you. Your suggestion will be checked.', failed:'Sending failed. Check your connection and try again.',
+  offline:'No connection: showing the last information saved on this phone.',
+  offlineNone:'The information could not be loaded. Check your connection.', retry:'Try again', loading:'Loading…',
+  notFound:'This page does not exist.', backHome:'Back to home',
+  tagline:'Find care, faster.', project:'A Cosyn project', info:'About and privacy',
+  disclaimer:'Cosyn Santé provides practical information. It is not a medical or emergency service.',
+  infoBlocks:[
+    ['What Cosyn Santé is','A directory of pharmacies, hospitals, clinics and laboratories in Port-au-Prince and surroundings, with emergency numbers and first aid steps. It is a project by Cosyn, a Haitian technology company.'],
+    ['Checking information','Each listing can show the date it was checked. Information can become wrong: call before you go and report any error.'],
+    ['Your data','No account is needed to read the site. The form saves what you write, plus your name and contact if you give them. Only the site administrator can read it. Ask for deletion at the contact address.'],
+    ['On your phone','The site keeps your language and the last information you viewed, to show them again if the connection drops. We add no advertising cookies. Fonts come from Google Fonts and data is hosted by Supabase.']
+  ]
+}};
+
+const ICONS = {
+  home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
+  list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+  call:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>',
+  aid:'<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V7M12 10.5v6M9 13.5h6"/>',
+  plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+  pharmacy:'<rect x="3.5" y="9" width="17" height="6" rx="3" transform="rotate(-45 12 12)"/><path d="M9.9 9.9l4.2 4.2"/>',
+  hospital:'<path d="M5 21V5a1 1 0 011-1h12a1 1 0 011 1v16M3 21h18M12 7v6M9 10h6M10 21v-4h4v4"/>',
+  lab:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 001.8 3h10.4a2 2 0 001.8-3l-5-9V3M7.5 15h9"/>',
+  back:'<path d="M19 12H5M11 18l-6-6 6-6"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'
+};
+const icon = (n, s=22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
+const GICON = {pharmacies:'pharmacy', hopitaux:'hospital', laboratoires:'lab'};
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+};
+let lang = T[store.get('cosyn-lang')] ? store.get('cosyn-lang') : 'fr';
+/* Neutralise tout balisage venant de la base avant de l'afficher */
+const clean = v => String(v == null ? '' : v).replace(/</g,'‹').replace(/>/g,'›').replace(/"/g,'”');
+/* Textes par défaut + modifications enregistrées depuis l'administration */
+function buildT(code){
+  const copy = JSON.parse(JSON.stringify(T[code]));
+  ((data && data.texts) || []).filter(r => r.lang === code).forEach(r => {
+    const path = String(r.key).split('.'), last = path.pop(), own = (o,k) => o && Object.prototype.hasOwnProperty.call(o,k);
+    let node = copy;
+    for(const p of path) node = own(node,p) ? node[p] : null;
+    if(own(node,last) && typeof node[last] === 'string') node[last] = clean(r.value);
+  });
+  return copy;
+}
+let t = T[lang];
+let route = '/';
+let data = null, status = 'loading';
+try { data = JSON.parse(store.get('cosyn-sante')); } catch(e){}
+const filters = {q:'', commune:'', open24:false};
+const emptyForm = () => ({values:{type:'ajout'}, done:false, failed:false, sending:false, tried:false});
+let form = emptyForm();
+
+/* ============================== DONNÉES ============================== */
+async function api(path, options={}){
+  const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 20000);
+  try {
+    const res = await fetch(API + path, Object.assign({}, options, {signal:ctrl.signal, headers:Object.assign({apikey:KEY, 'Content-Type':'application/json'}, options.headers)}));
+    if(!res.ok) throw new Error(res.status);
+    return options.method ? null : await res.json();
+  } finally { clearTimeout(timer); }
+}
+async function load(){
+  status = 'loading';
+  try {
+    const [places, numbers, guides, s, texts] = await Promise.all([
+      api('sante_places?select=id,kind,name,commune,address,phone,phone2,hours,services,open24,verified_on&published=eq.true&order=name&limit=1000'),
+      api('sante_emergency?select=zone,label,phone,verified_on&published=eq.true&order=sort,zone,label'),
+      api('sante_guides?select=slug,sort,content,source_name,source_url,reviewed_by&published=eq.true&order=sort'),
+      api('site_settings?select=data&id=eq.1'),
+      api('sante_texts?select=lang,key,value').catch(() => (data && data.texts) || [])
+    ]);
+    data = {places, numbers, guides, texts, settings:(s[0] && s[0].data) || {}};
+    store.set('cosyn-sante', JSON.stringify(data));
+    status = 'ok';
+  } catch(e){ status = 'offline'; }
+  /* ne pas effacer une saisie en cours */
+  const active = document.activeElement;
+  if(!(active && active.closest && active.closest('#main form, .filters'))) render(false);
+}
+
+const fmtDate = d => String(d).split('-').reverse().join('/');
+const tel = p => String(p || '').replace(/[^+\d]/g,'');
+const checked = d => d ? t.verified.replace('{d}', fmtDate(d)) : t.notVerified;
+const zoneName = z => z === 'Tout le pays' ? t.everywhere : z;
+
+/* ============================== MORCEAUX ============================= */
+const brand = () => `<a class="brand" href="#/" aria-label="Cosyn Santé"><span class="logo"><svg viewBox="0 0 360 140" aria-hidden="true"><use href="#cosyn-logo"/></svg></span><span class="chip">Santé</span></a>`;
+const NAV = [['/','home','home'],['/annuaire','directory','list'],['/urgences','emergency','call'],['/secours','aid','aid'],['/proposer','suggest','plus']];
+const current = path => (path === '/' ? route === '/' : route.startsWith(path)) ? ' aria-current="page"' : '';
+
+function renderChrome(){
+  $('#skip').textContent = lang === 'en' ? 'Skip to content' : lang === 'ht' ? 'Ale nan kontni an' : 'Aller au contenu';
+  $('#header').innerHTML = `<div class="wrap">${brand()}
+    <nav class="nav" aria-label="Menu">${NAV.map(([p,k]) => `<a href="#${p}"${current(p)}>${k === 'aid' ? t.aidTitle : t.nav[k]}</a>`).join('')}</nav>
+    <select class="lang" id="lang" aria-label="Langue / Lang / Language">${[['fr','FR'],['ht','HT'],['en','EN']].map(([v,n]) => `<option value="${v}"${v === lang ? ' selected' : ''}>${n}</option>`).join('')}</select></div>`;
+  $('#tabbar').innerHTML = NAV.map(([p,k,i]) => `<a href="#${p}"${current(p)}>${icon(i)}<span>${t.nav[k]}</span></a>`).join('');
+  const s = (data && data.settings) || {}, mail = s.email, phone = s.phone;
+  $('#footer').innerHTML = `<div class="wrap">
+    <div class="cols">
+      <div>${brand()}<p class="tagline">${t.tagline}</p></div>
+      <div><h2>Menu</h2><ul>${NAV.map(([p,k]) => `<li><a href="#${p}">${k === 'aid' ? t.aidTitle : t.nav[k]}</a></li>`).join('')}<li><a href="#/infos">${t.info}</a></li></ul></div>
+      <div><h2>Contact</h2><ul>${mail ? `<li><a href="mailto:${esc(mail)}">${esc(mail)}</a></li>` : ''}${phone ? `<li><a href="tel:${esc(tel(phone))}">${esc(phone)}</a></li>` : ''}</ul></div>
+      <div><h2>Cosyn</h2><ul><li><a href="${MAIN_SITE}" rel="noopener">${t.project}</a></li></ul></div>
+    </div>
+    <div class="legal"><p>${t.disclaimer}</p><p>© ${new Date().getFullYear()} Cosyn</p></div></div>`;
+}
+
+const callRow = n => `<a class="callrow" href="tel:${esc(tel(n.phone))}"><div><strong>${esc(n.label)}</strong><span>${esc(n.phone)}${n.zone ? ' · ' + esc(zoneName(n.zone)) : ''}</span></div><span class="go">${icon('call')}</span></a>`;
+const directoryLinks = () => `<div class="list">${Object.keys(GROUPS).map(g => `<a class="item" href="#/annuaire/${g}"><span class="icon">${icon(GICON[g],26)}</span><div><strong>${t.groups[g]}</strong><span>${t.groupHint[g]}</span></div></a>`).join('')}</div>`;
+const guideLinks = () => data && data.guides.length
+  ? `<div class="list">${data.guides.map(g => { const c = g.content[lang] || g.content.fr || {}; return `<a class="item" href="#/secours/${esc(g.slug)}"><span class="icon">${icon('aid',26)}</span><div><strong>${esc(c.title)}</strong><span>${esc(c.summary)}</span></div></a>`; }).join('')}</div>`
+  : `<div class="empty"><p>${t.aidEmpty}</p></div>`;
+const waiting = () => status === 'loading'
+  ? `<p class="muted" role="status">${t.loading}</p>`
+  : `<div class="empty"><p>${t.offlineNone}</p><button type="button" class="btn btn-secondary" id="retry">${t.retry}</button></div>`;
+
+/* ================================ PAGES ============================== */
+function home(){
+  const numbers = data ? data.numbers.slice(0,4) : [];
+  return `<div class="wrap page">
+    <section class="sos dark" aria-labelledby="sos">
+      <div><h1 id="sos">${t.sosTitle}</h1>${numbers.length ? `<p>${t.sosText}</p>` : ''}</div>
+      ${numbers.length ? `<div class="calls">${numbers.map(callRow).join('')}</div>` : data ? `<p>${t.noSos}</p>` : `<p>${status === 'loading' ? t.loading : t.noSos}</p>`}
+      <div class="btns">${numbers.length ? `<a class="btn btn-primary" href="#/urgences">${t.allNumbers}</a>` : ''}<a class="btn ${numbers.length ? 'btn-ghost' : 'btn-primary'}" href="#/annuaire/hopitaux">${t.seeHospitals}</a></div>
+    </section>
+    <h2>${t.find}</h2><p class="muted" style="margin:-8px 0 14px">${t.zone}</p>${directoryLinks()}
+    <h2>${t.aidTitle}</h2><p class="muted" style="margin:-8px 0 14px">${t.aidText}</p>${data ? guideLinks() : waiting()}
+  </div>`;
+}
+
+function matching(group){
+  const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const q = norm(filters.q);
+  return data.places.filter(p => GROUPS[group].includes(p.kind)
+    && (!filters.commune || p.commune === filters.commune)
+    && (!filters.open24 || p.open24)
+    && (!q || norm([p.name,p.address,p.commune,p.services].join(' ')).includes(q)));
+}
+function placeList(group){
+  const list = matching(group);
+  if(!list.length) return `<div class="empty"><p>${t.none}</p><a class="btn btn-secondary" href="#/proposer">${t.addOne}</a></div>`;
+  return `<p class="muted" style="margin-bottom:12px">${t.results.replace('{n}', list.length)}. ${t.callFirst}</p><div class="list">${list.map(p => `<article class="card place">
+    <h3>${esc(p.name)}</h3>
+    <div class="tags"><span class="pill">${t.kinds[p.kind]}</span><span class="pill">${esc(p.commune)}</span>${p.open24 ? `<span class="pill on">${t.open24}</span>` : ''}</div>
+    ${p.address ? `<p>${esc(p.address)}</p>` : ''}${p.hours ? `<p>${esc(p.hours)}</p>` : ''}${p.services ? `<p>${esc(p.services)}</p>` : ''}
+    <p class="muted">${[p.phone, p.phone2].filter(Boolean).map(esc).join(' · ')}<br><small>${checked(p.verified_on)}</small></p>
+    <div class="btns">${tel(p.phone) ? `<a class="btn btn-primary btn-sm" href="tel:${esc(tel(p.phone))}">${icon('call',18)} ${t.call}</a>` : ''}<button type="button" class="btn btn-ghost btn-sm" data-report="${esc(p.id)}">${t.report}</button></div>
+  </article>`).join('')}</div>`;
+}
+function directory(group){
+  return `<div class="wrap page"><h1>${t.groups[group]}</h1><p class="muted">${t.zone}</p>
+    <nav class="seg" aria-label="${t.nav.directory}">${Object.keys(GROUPS).map(g => `<a href="#/annuaire/${g}"${g === group ? ' aria-current="page"' : ''}>${t.groups[g]}</a>`).join('')}</nav>
+    <div class="filters">
+      <input type="search" id="q" aria-label="${t.search}" placeholder="${t.search}" value="${esc(filters.q)}">
+      <select id="commune" aria-label="${t.commune}"><option value="">${t.allCommunes}</option>${COMMUNES.map(c => `<option${c === filters.commune ? ' selected' : ''}>${c}</option>`).join('')}</select>
+      <label class="toggle"><input type="checkbox" id="open24"${filters.open24 ? ' checked' : ''}> ${t.only24}</label>
+    </div>
+    <div id="results">${data ? placeList(group) : waiting()}</div></div>`;
+}
+function emergency(){
+  let body = waiting();
+  if(data){
+    const zones = [...new Set(data.numbers.map(n => n.zone))].sort((a,b) => (b === 'Tout le pays') - (a === 'Tout le pays'));
+    body = zones.length
+      ? zones.map(z => `<h2>${esc(zoneName(z))}</h2><div class="calls">${data.numbers.filter(n => n.zone === z).map(n => callRow({label:n.label, phone:n.phone, zone:n.verified_on ? checked(n.verified_on) : ''})).join('')}</div>`).join('')
+      : `<div class="empty"><p>${t.noSos}</p><a class="btn btn-primary" href="#/annuaire/hopitaux">${t.seeHospitals}</a></div>`;
+  }
+  return `<div class="wrap page"><h1>${t.emTitle}</h1>${body}</div>`;
+}
+function aid(){
+  return `<div class="wrap page"><h1>${t.aidTitle}</h1><p class="muted" style="margin-bottom:20px">${t.aidText}</p>${data ? guideLinks() : waiting()}<p class="note">${icon('info')}<span>${t.aidNote}</span></p></div>`;
+}
+function guide(slug){
+  if(!data) return `<div class="wrap page">${waiting()}</div>`;
+  const g = data.guides.find(x => x.slug === slug);
+  if(!g) return notFound();
+  const c = g.content[lang] || g.content.fr || {}, first = data.numbers[0];
+  return `<div class="wrap page narrow"><a class="link" href="#/secours">${icon('back',18)} ${t.otherGuides}</a>
+    <h1>${esc(c.title)}</h1><p class="lead">${esc(c.summary)}</p>
+    ${first ? `<div style="margin-top:16px">${callRow(first)}</div>` : ''}
+    <h2>${t.steps}</h2><ol class="steps">${(c.steps || []).map(s => `<li><span>${esc(s)}</span></li>`).join('')}</ol>
+    ${(c.warn || []).length ? `<h2>${t.warn}</h2><ul class="warns">${c.warn.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
+    <p class="note">${icon('info')}<span>${t.aidNote}</span></p>
+    <p class="updated">${g.reviewed_by ? `${t.reviewed} : ${esc(g.reviewed_by)}<br>` : ''}${/^https:\/\//.test(g.source_url) ? `${t.source} : <a href="${esc(g.source_url)}" target="_blank" rel="noopener noreferrer">${esc(g.source_name)}</a>` : ''}</p></div>`;
+}
+function suggest(){
+  const v = form.values;
+  const field = (name, label, html, required, hint='') => `<div class="field full"><label for="f-${name}">${label} ${required ? '<span class="req" aria-hidden="true">*</span>' : `<span class="opt">(${t.optional})</span>`}</label>${hint ? `<span class="hint">${hint}</span>` : ''}${html}<span class="err" id="e-${name}"></span></div>`;
+  const select = (name, options) => `<select id="f-${name}" name="${name}">${options.map(([val,n]) => `<option value="${esc(val)}"${(v[name] || '') === val ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
+  const input = (name, max, ac) => `<input id="f-${name}" name="${name}" type="text" maxlength="${max}" autocomplete="${ac}" value="${esc(v[name])}">`;
+  return `<div class="wrap page narrow"><h1>${t.sugTitle}</h1><p class="muted" style="margin-bottom:20px">${t.sugText}</p>
+    <form class="form" id="suggest" novalidate>
+      ${field('type', t.fType, select('type', [['ajout',t.add],['erreur',t.fix]]), true)}
+      ${field('place_kind', t.fKind, select('place_kind', [['',t.choose], ...[...KINDS,'urgence','guide'].map(k => [k, t.kinds[k]])]), false)}
+      ${field('place_name', t.fPlace, input('place_name',160,'off'), true)}
+      ${field('commune', t.fCommune, select('commune', [['',t.choose], ...COMMUNES.map(c => [c,c])]), false)}
+      ${field('details', t.fDetails, `<textarea id="f-details" name="details" maxlength="2000">${esc(v.details)}</textarea>`, true, t.fDetailsHint)}
+      ${field('sender_name', t.fName, input('sender_name',120,'name'), false)}
+      ${field('contact', t.fContact, input('contact',200,'off'), false)}
+      <input class="hp" type="text" name="cs_trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="full"><button type="submit" class="btn btn-primary"${form.sending ? ' disabled' : ''}>${form.sending ? t.sending : t.send}</button></div>
+      <div class="full success${form.failed ? ' failed' : ''}" role="status">${form.done ? t.sent : form.failed ? t.failed : ''}</div>
+    </form></div>`;
+}
+const infos = () => `<div class="wrap page narrow"><h1>${t.info}</h1><div class="prose">${t.infoBlocks.map(([h,p]) => `<h2>${h}</h2><p>${p}</p>`).join('')}</div></div>`;
+const notFound = () => `<div class="wrap page"><h1>${t.notFound}</h1><p style="margin-top:16px"><a class="btn btn-primary" href="#/">${t.backHome}</a></p></div>`;
+
+function view(){
+  const [, a, b] = route.split('/');
+  if(route === '/') return home();
+  if(a === 'annuaire') return b === undefined ? directory('pharmacies') : GROUPS.hasOwnProperty(b) ? directory(b) : notFound();
+  if(a === 'urgences' && !b) return emergency();
+  if(a === 'secours') return b ? guide(b) : aid();
+  if(a === 'proposer' && !b) return suggest();
+  if(a === 'infos' && !b) return infos();
+  return notFound();
+}
+function render(moved){
+  t = buildT(lang);
+  const y = window.scrollY;
+  renderChrome();
+  $('#main').innerHTML = (status === 'offline' && data ? `<div class="wrap"><p class="note" role="status">${icon('info')}<span>${t.offline}</span></p></div>` : '') + view();
+  const h = $('#main h1');
+  document.title = route === '/' || !h ? 'Cosyn Santé' : h.textContent + ' | Cosyn Santé';
+  window.scrollTo(0, moved ? 0 : y);
+}
+function navigate(path){
+  route = path; render(true);
+  try { if(location.hash !== '#' + path) location.hash = path; } catch(e){}
+}
+
+/* ============================== FORMULAIRE =========================== */
+function check(name, value){
+  const v = (value || '').trim();
+  if(name === 'place_name') return v.length < 2 ? t.req : '';
+  if(name === 'details') return !v ? t.req : v.length < 5 ? t.short : '';
+  return '';
+}
+async function submit(el){
+  if(form.sending) return;
+  form.tried = true; form.done = form.failed = false;
+  let bad = null;
+  ['place_name','details'].forEach(name => {
+    const input = el.elements[name], msg = check(name, input.value);
+    input.setAttribute('aria-invalid', String(!!msg));
+    $('#e-' + name, el).textContent = msg;
+    if(msg && !bad) bad = input;
+  });
+  if(bad){ bad.focus(); return; }
+  const g = n => (el.elements[n].value || '').trim();
+  const body = {type:g('type'), place_kind:g('place_kind'), place_name:g('place_name'), commune:g('commune'), details:g('details'), sender_name:g('sender_name'), contact:g('contact')};
+  if(el.elements.cs_trap.value){ form = emptyForm(); form.done = true; render(false); return; }
+  form.values = body; form.sending = true; render(false);
+  try {
+    await api('sante_submissions', {method:'POST', headers:{Prefer:'return=minimal'}, body:JSON.stringify(body)});
+    form = emptyForm(); form.done = true;
+  } catch(e){ form.sending = false; form.failed = true; }
+  if(route === '/proposer') render(false);
+}
+
+/* =============================== ÉCOUTE ============================== */
+document.addEventListener('click', e => {
+  const el = e.target.closest('a, button');
+  if(!el) return;
+  const href = el.getAttribute('href');
+  if(el.tagName === 'A' && href && href.startsWith('#/')){
+    if(e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault(); navigate(href.slice(1));
+  }
+  else if(el.id === 'skip') $('#main').focus();
+  else if(el.id === 'retry'){ load(); render(false); }
+  else if(el.dataset.report){
+    const p = data.places.find(x => x.id === el.dataset.report);
+    form = emptyForm();
+    form.values = {type:'erreur', place_kind:p.kind, place_name:p.name, commune:p.commune, details:''};
+    navigate('/proposer');
+  }
+  else if(el.type === 'submit'){ e.preventDefault(); submit(el.closest('form')); }
+});
+document.addEventListener('submit', e => { e.preventDefault(); if(e.target.id === 'suggest') submit(e.target); });
+function onEdit(e){
+  const el = e.target;
+  if(el.id === 'lang'){ if(e.type === 'change'){ lang = el.value; store.set('cosyn-lang', lang); document.documentElement.lang = lang; render(false); $('#lang').focus({preventScroll:true}); } return; }
+  if(el.id === 'q' || el.id === 'commune' || el.id === 'open24'){
+    const value = el.id === 'open24' ? el.checked : el.value;
+    /* « change » arrive aussi quand on quitte la case : ne pas redessiner la liste sous le doigt */
+    if(filters[el.id] === value) return;
+    filters[el.id] = value;
+    if(data) $('#results').innerHTML = placeList(route.split('/')[2] || 'pharmacies');
+    return;
+  }
+  const f = el.closest('#suggest');
+  if(!f || el.classList.contains('hp')) return;
+  form.values[el.name] = el.value;
+  if(form.done || form.failed){ form.done = form.failed = false; const box = $('.success', f); box.textContent = ''; box.classList.remove('failed'); }
+  if(form.tried && (el.name === 'place_name' || el.name === 'details')){ const msg = check(el.name, el.value); el.setAttribute('aria-invalid', String(!!msg)); $('#e-' + el.name, f).textContent = msg; }
+}
+document.addEventListener('input', onEdit);
+document.addEventListener('change', onEdit);
+window.addEventListener('hashchange', () => { const p = location.hash.slice(1) || '/'; if(p.startsWith('/') && p !== route){ route = p; render(true); } });
+
+route = location.hash.startsWith('#/') ? location.hash.slice(1) : '/';
+document.documentElement.lang = lang;
+render(true);
+load();
+</script>
+</body>
+</html>
